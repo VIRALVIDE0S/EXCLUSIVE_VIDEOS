@@ -213,7 +213,7 @@ $('vipSubmit').addEventListener('click',()=>{
  if(!screenshot&&!utr){alert('Please upload a payment screenshot or enter the UTR.');return;}
  const proofLine=utr?`UTR / Transaction ID: ${utr}`:'Payment screenshot selected (please attach the image again in Telegram chat).';
  const message=`VIP TELEGRAM GROUP MEMBERSHIP REQUEST\nMembership: ₹49 / 7 days\nCustomer Telegram ID / phone: ${contact}\nTelegram username: ${username||'Not provided'}\nPayment recipient: Gyan Kumar Gupta\nUPI ID: ${UPI_ID}\n${proofLine}\n\nPlease verify the payment and complete the membership request.`;
- $('vipTelegramLink').href='https://t.me/Lustylatino?text='+encodeURIComponent(message);
+ $('vipTelegramLink').href='https://t.me/sriya184?text='+encodeURIComponent(message);
  closeModal('vipPaymentModal');openModal('vipFinalModal');
 });
 
