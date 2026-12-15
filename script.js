@@ -1,4 +1,4 @@
-const ADMIN_LINK='https://t.me/Lustylatino';
+const ADMIN_LINK='https://t.me/sriya184';
 const UPI_ID='santoshkumarkgg321@okhdfcbank';
 const selected=new Set();
 // Edit each folder's name and size independently below.
