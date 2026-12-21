@@ -236,3 +236,40 @@ body{padding-top:0!important}
 .video-modal{z-index:650}
 @media(max-width:700px){.demo-category-grid{grid-template-columns:1fr;gap:11px}.demo-category-button{min-height:122px;padding:20px 22px}.demo-category-name{font-size:24px}.demo-video-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.demo-category-modal{padding:60px 12px 20px}}
 @media(max-width:420px){.demo-video-grid{grid-template-columns:1fr 1fr}.demo-video-grid .video-tile{aspect-ratio:4/3}}
+
+
+/* Demo category layout hardening + cache-refresh support */
+.demo-category-grid{
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  gap:16px !important;
+  margin-top:24px !important;
+}
+.demo-category-button{
+  appearance:none !important;
+  -webkit-appearance:none !important;
+  width:100% !important;
+  min-height:150px !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:flex-start !important;
+  justify-content:center !important;
+  gap:11px !important;
+  padding:25px 28px !important;
+  border:1px solid #74223e !important;
+  border-radius:13px !important;
+  background:radial-gradient(circle at 90% 10%,#5a1430aa,transparent 45%),linear-gradient(135deg,#210b17,#10070e 72%) !important;
+  color:#fff !important;
+  text-align:left !important;
+  white-space:normal !important;
+  cursor:pointer !important;
+  box-shadow:0 10px 28px #0008 !important;
+}
+.demo-category-number{position:absolute !important;right:22px !important;top:13px !important;font:700 42px Oswald,sans-serif !important;color:#ff7895 !important;opacity:.42 !important}
+.demo-category-name{display:block !important;font:700 clamp(20px,2.4vw,30px)/1.12 Oswald,sans-serif !important;letter-spacing:.7px !important;color:#fff !important}
+.demo-category-action{display:block !important;color:#ff9caf !important;font-size:10px !important;font-weight:800 !important;letter-spacing:1.8px !important}
+@media(max-width:700px){
+ .demo-category-grid{grid-template-columns:1fr !important;gap:11px !important}
+ .demo-category-button{min-height:122px !important;padding:20px 22px !important}
+ .demo-category-name{font-size:24px !important}
+}
