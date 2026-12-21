@@ -3,87 +3,87 @@ const UPI_ID='santoshkumarkgg321@okhdfcbank';
 const selected=new Set();
 // Edit each folder's name and size independently below.
 const folders=[
-{name:'BEST MOM_SON',size:'1.6GB'},
- {name:'mum son 8 ind 166 videos',size:'1GB'},
- {name:'Indian pedomom',size:'1.5GB'},
- {name:'mum son 8 ind 166 videos',size:'1.3GB'},
- {name:'PED0MOM 1 68v',size:'1.4GB'},
- {name:'Sleepingg m0mm 112 vid.zip',size:'1.3GB'},
- {name:'M0m sleeping rec.zip',size:'704MB'},
- {name:'mom & son.zip',size:'1.4GB'},
- {name:'young MuM with son',size:'1.2GB'},
- {name:'desi BHABHI collection by omen',size:'1GB'},
- {name:'desi new',size:'1.6GB'},
- {name:'DESUU LEAKS HOT COLLECTION',size:'715MB'},
- {name:'SPY ON M00m',size:'939MB'},
- {name:'BEST INDi CiPi',size:'1.7GB'},
- {name:'Cipi-8',size:'1.2GB'},
- {name:'Desi c',size:'1.1GB'},
- {name:'C13',size:'410MB'},
- {name:'C12',size:'525MB'},
- {name:'CP📂26 107 videos',size:'1.7GB'},
- {name:'C1',size:'1.1GB'},
- {name:'C5',size:'1.9GB'},
- {name:'C9',size:'869MB'},
- {name:'Cipe by rxgnar',size:'1.7GB'},
- {name:'Cp 6 by- D1pak.zip',size:'1.4GB'},
- {name:'New c.p. premium collection (2)',size:'1.9GB'},
- {name:'New CPP hot collection.zip',size:'1.3GB'},
- {name:'cpp4',size:'1.4GB'},
- {name:'100 VIDEO CP (1)',size:'869MB'},
- {name:'cipii1',size:'832MB'},
- {name:'indian cppp',size:'1.1GB'},
- {name:'INDIAN ciipii DATABASE',size:'1.7GB'},
- {name:'CP 10 ind 26 videos',size:'1GB'},
- {name:'best CP collection',size:'866MB'},
- {name:'NEW CP 19 (160 Vids)',size:'1.1GB'},
- {name:'NEW CP 21 (110 Vids)',size:'1.2GB'},
- {name:'Indian Cp1',size:'929MB'},
- {name:'5 must primium ©️ 𝙋 collection ❤️',size:'1.5GB'},
- {name:'4 must primium ©️ 𝙋 collection ❤️',size:'1.6GB'},
- {name:'2 must primium ©️ 𝙋 collection ❤️',size:'1.2GB'},
- {name:'1 must primium ©️ 𝙋 collection ❤️',size:'1GB'},
- {name:'Foreign Cp2',size:'1.6GB'},
- {name:'Foreign Cp',size:'1.5GB'},
- {name:'Foreignn Cipi BEST',size:'1.9GB'},
- {name:'R@ppe Best Collection',size:'1.8GB'},
- {name:'tied up collection',size:'1.5 GB'},
- {name:'premium Rp @roman69',size:'1GB'},
- {name:'jungle RP special',size:'1.6GB'},
- {name:'rp 1',size:'888MB'},
- {name:'Rp 5',size:'1.4GB'},
- {name:'rp3',size:'877MB'},
- {name:'rp2',size:'526MB'},
- {name:'F#RECD',size:'1.4GB'},
- {name:'Forced new',size:'1GB'},
- {name:'indian cp',size:'1.5 GB'},
- {name:'F#RECD',size:'1.5 GB'},
- {name:'grapexrapz1',size:'1.2GB'},
- {name:'new RP folder',size:'723MB'},
- {name:'real RP2',size:'1.4GB'},
- {name:'best RP by rxgnar',size:'1.2GB'},
- {name:'Sleeping S!s rec (indian)',size:'1.2GB'},
- {name:'hot sℹ️s',size:'1GB'},
- {name:'sis 6',size:'985MB'},
- {name:'sis 5',size:'873MB'},
- {name:'sis 7',size:'890MB'},
- {name:'real sℹ️s 3',size:'1.4GB'},
- {name:'real sℹ️s 2',size:'1GB'},
- {name:'Sleeping S!s rec (indian)',size:'1.9GB'},
- {name:'Pakistani bro sis',size:'348MB'},
- {name:'best br0 s!s by raxgnar',size:'1.2GB'},
- {name:'1 must primium ©️ 𝙋 collection 💖 (2)',size:'1.5 GB'},
- {name:'Candidd collection by rxgnar',size:'934MB'},
- {name:'INDIAN CANDID',size:'1.4GB'},
- {name:'best RP by rxgnar',size:'1.1GB'},
- {name:'teen Rp1',size:'1.2GB'},
- {name:'grapexrapz1',size:'848MB'},
- {name:'hot mms desi',size:'1.3GB'},
- {name:'candiddd Foreign by itsscoutt98',size:'264MB'},
- {name:'hola sisyy',size:'1.1GB'},
- {name:'SISTERR7',size:'456MB'},
- {name:'Forced new',size:'1.5 GB'},
- {name:'sipi-7',size:'1.5 GB'}
+ {name:'GTA 01',size:'1.5GB'},
+ {name:'GTA 02',size:'1.5GB'},
+ {name:'GTA 03',size:'1.5GB'},
+ {name:'GTA 04',size:'1.5GB'},
+ {name:'GTA 05',size:'1.5GB'},
+ {name:'GTA 06',size:'1.5GB'},
+ {name:'GTA 07',size:'1.5GB'},
+ {name:'GTA 08',size:'1.5GB'},
+ {name:'GTA 09',size:'1.5GB'},
+ {name:'GTA 10',size:'1.5GB'},
+ {name:'GTA 11',size:'1.5GB'},
+ {name:'GTA 12',size:'1.5GB'},
+ {name:'GTA 13',size:'1.5GB'},
+ {name:'GTA 14',size:'1.5GB'},
+ {name:'GTA 15',size:'1.5GB'},
+ {name:'GTA 16',size:'1.5GB'},
+ {name:'GTA 17',size:'1.5GB'},
+ {name:'GTA 18',size:'1.5GB'},
+ {name:'GTA 19',size:'1.5GB'},
+ {name:'GTA 20',size:'1.5GB'},
+ {name:'GTA 21',size:'1.5GB'},
+ {name:'GTA 22',size:'1.5GB'},
+ {name:'GTA 23',size:'1.5GB'},
+ {name:'GTA 24',size:'1.5GB'},
+ {name:'GTA 25',size:'1.5GB'},
+ {name:'GTA 26',size:'1.5GB'},
+ {name:'GTA 27',size:'1.5GB'},
+ {name:'GTA 28',size:'1.5GB'},
+ {name:'GTA 29',size:'1.5GB'},
+ {name:'GTA 30',size:'1.5GB'},
+ {name:'GTA 31',size:'1.5GB'},
+ {name:'GTA 32',size:'1.5GB'},
+ {name:'GTA 33',size:'1.5GB'},
+ {name:'GTA 34',size:'1.5GB'},
+ {name:'GTA 35',size:'1.5GB'},
+ {name:'GTA 36',size:'1.5GB'},
+ {name:'GTA 37',size:'1.5GB'},
+ {name:'GTA 38',size:'1.5GB'},
+ {name:'GTA 39',size:'1.5GB'},
+ {name:'GTA 40',size:'1.5GB'},
+ {name:'GTA 41',size:'1.5GB'},
+ {name:'GTA 42',size:'1.5GB'},
+ {name:'GTA 43',size:'1.5GB'},
+ {name:'GTA 44',size:'1.5GB'},
+ {name:'GTA 45',size:'1.5GB'},
+ {name:'GTA 46',size:'1.5GB'},
+ {name:'GTA 47',size:'1.5GB'},
+ {name:'GTA 48',size:'1.5GB'},
+ {name:'GTA 49',size:'1.5GB'},
+ {name:'GTA 50',size:'1.5GB'},
+ {name:'GTA 51',size:'1.5GB'},
+ {name:'GTA 52',size:'1.5GB'},
+ {name:'GTA 53',size:'1.5GB'},
+ {name:'GTA 54',size:'1.5GB'},
+ {name:'GTA 55',size:'1.5GB'},
+ {name:'GTA 56',size:'1.5GB'},
+ {name:'GTA 57',size:'1.5GB'},
+ {name:'GTA 58',size:'1.5GB'},
+ {name:'GTA 59',size:'1.5GB'},
+ {name:'GTA 60',size:'1.5GB'},
+ {name:'GTA 61',size:'1.5GB'},
+ {name:'GTA 62',size:'1.5GB'},
+ {name:'GTA 63',size:'1.5GB'},
+ {name:'GTA 64',size:'1.5GB'},
+ {name:'GTA 65',size:'1.5GB'},
+ {name:'GTA 66',size:'1.5GB'},
+ {name:'GTA 67',size:'1.5GB'},
+ {name:'GTA 68',size:'1.5GB'},
+ {name:'GTA 69',size:'1.5GB'},
+ {name:'GTA 70',size:'1.5GB'},
+ {name:'GTA 71',size:'1.5GB'},
+ {name:'GTA 72',size:'1.5GB'},
+ {name:'GTA 73',size:'1.5GB'},
+ {name:'GTA 74',size:'1.5GB'},
+ {name:'GTA 75',size:'1.5GB'},
+ {name:'GTA 76',size:'1.5GB'},
+ {name:'GTA 77',size:'1.5GB'},
+ {name:'GTA 78',size:'1.5GB'},
+ {name:'GTA 79',size:'1.5GB'},
+ {name:'GTA 80',size:'1.5GB'},
+ {name:'GTA 81',size:'1.5GB'}
 ];
 
 const $=id=>document.getElementById(id);
@@ -197,16 +197,56 @@ lightbox.addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-to
 
 
 
-// Use each actual MP4's first frame as its thumbnail; never autoplay the gallery tiles.
+// Category-based demo gallery and video preview player.
 (() => {
- document.querySelectorAll('.video-thumb').forEach(thumb=>{
-   thumb.addEventListener('loadedmetadata',()=>{try{thumb.currentTime=0.15;}catch(e){}} ,{once:true});
+ const categoryModal=document.getElementById('demoCategoryModal');
+ const categoryTitle=document.getElementById('demoCategoryTitle');
+ const categoryGrid=document.getElementById('demoVideoGrid');
+ const categoryClose=document.getElementById('demoCategoryClose');
+ const modal=document.getElementById('videoModal');
+ const player=document.getElementById('previewVideo');
+ const close=document.getElementById('videoModalClose');
+ const caption=document.getElementById('videoModalCaption');
+ if(!categoryModal||!categoryGrid||!modal||!player||!close||!categoryClose)return;
+ const categories=[
+  {name:'EXCLUSIVE CHEATS LEAKS DEMO',start:1},
+  {name:'HACKS DEMO',start:6},
+  {name:'SHORTCUTS DEMO',start:11},
+  {name:'OVERWATCH DEMO',start:16},
+  {name:'VALORANT DEMO',start:21}
+ ];
+ function openCategory(index){
+  const category=categories[index]; if(!category)return;
+  categoryTitle.innerHTML=category.name.replace(' DEMO',' <i>DEMO</i>');
+  categoryGrid.innerHTML='';
+  for(let i=0;i<5;i++){
+   const n=category.start+i;
+   const tile=document.createElement('button');
+   tile.type='button'; tile.className='video-tile'; tile.dataset.videoIndex=String(n);
+   tile.setAttribute('aria-label',`Play demo video ${n}`);
+   tile.innerHTML=`<video class="video-thumb" src="video${n}.mp4" muted playsinline preload="metadata" aria-label="Demo video ${i+1} thumbnail"></video><span class="video-play">▶</span><span class="video-tile-label">VIDEO PREVIEW ${String(i+1).padStart(2,'0')}</span>`;
+   const thumb=tile.querySelector('video');
+   thumb.addEventListener('loadedmetadata',()=>{try{thumb.currentTime=0.15;}catch(e){}},{once:true});
    thumb.addEventListener('seeked',()=>thumb.pause(),{once:true});
- });
- const modal=document.getElementById('videoModal'), player=document.getElementById('previewVideo'), close=document.getElementById('videoModalClose'), caption=document.getElementById('videoModalCaption'); if(!modal||!player||!close)return;
- function closePlayer(){player.pause();player.removeAttribute('src');player.load();modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';}
- document.querySelectorAll('[data-video-index]').forEach(tile=>tile.addEventListener('click',async()=>{const n=Number(tile.dataset.videoIndex);player.pause();player.src=`video${n}.mp4`;player.load();caption.textContent='DEMO VIDEO PREVIEW';modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';try{await player.play();}catch(e){}}));
- close.addEventListener('click',closePlayer);modal.addEventListener('click',e=>{if(e.target===modal)closePlayer();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closePlayer();});
+   tile.addEventListener('click',()=>openPlayer(n,category.name));
+   categoryGrid.appendChild(tile);
+  }
+  categoryModal.classList.add('open'); categoryModal.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden';
+ }
+ function closeCategory(){categoryModal.classList.remove('open');categoryModal.setAttribute('aria-hidden','true');if(!modal.classList.contains('open'))document.body.style.overflow='';}
+ async function openPlayer(n,category){
+  player.pause(); player.src=`video${n}.mp4`; player.load();
+  caption.textContent=`${category} · VIDEO ${String(n).padStart(2,'0')}`;
+  modal.classList.add('open'); modal.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden';
+  try{await player.play();}catch(e){}
+ }
+ function closePlayer(){player.pause();player.removeAttribute('src');player.load();modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow=categoryModal.classList.contains('open')?'hidden':'';}
+ document.querySelectorAll('[data-demo-category]').forEach(button=>button.addEventListener('click',()=>openCategory(Number(button.dataset.demoCategory))));
+ categoryClose.addEventListener('click',closeCategory);
+ categoryModal.addEventListener('click',e=>{if(e.target===categoryModal)closeCategory();});
+ close.addEventListener('click',closePlayer);
+ modal.addEventListener('click',e=>{if(e.target===modal)closePlayer();});
+ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(modal.classList.contains('open'))closePlayer();else if(categoryModal.classList.contains('open'))closeCategory();});
 })();
 
 
