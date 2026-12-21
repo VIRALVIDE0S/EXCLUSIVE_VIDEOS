@@ -126,8 +126,8 @@ function render(){
  $('pricingNote').textContent=n===0?'Choose folders to see your total.':n===1?'1 folder · ₹100':n<=5?'2–5 folders · ₹300':n<=10?'6–10 folders · ₹500':n<=20?'11–20 folders · ₹700':'21–81 folders · ₹1,000';
  $('reviewOrder').disabled=!(n>=1&&p!==null);
 }
-function openModal(id){$(id).classList.add('open');$(id).setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
-function closeModal(id){$(id).classList.remove('open');$(id).setAttribute('aria-hidden','true');if(!document.querySelector('.modal.open'))document.body.style.overflow=''}
+function openModal(id){$(id).classList.add('open');$(id).setAttribute('aria-hidden','false');document.body.style.overflow='hidden';if(id==='supportModal'){const video=$('supportHelpVideo');if(video){video.currentTime=0;const playAttempt=video.play();if(playAttempt&&playAttempt.catch)playAttempt.catch(()=>{});}}}
+function closeModal(id){$(id).classList.remove('open');$(id).setAttribute('aria-hidden','true');if(id==='supportModal'){const video=$('supportHelpVideo');if(video){video.pause();video.currentTime=0;}}if(!document.querySelector('.modal.open'))document.body.style.overflow=''}
 function updateOrder(){
  const n=selected.size,p=amount(n);
  $('modalFolderList').innerHTML='';
@@ -171,8 +171,6 @@ document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal(m.id)}));
 const supportNavLink=$('supportNavLink');
 if(supportNavLink)supportNavLink.addEventListener('click',e=>{e.preventDefault();openModal('supportModal')});
-const headerHelpButton=$('headerHelpButton');
-if(headerHelpButton)headerHelpButton.addEventListener('click',()=>openModal('supportModal'));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelectorAll('.modal.open').forEach(m=>closeModal(m.id))}});
 // Navigation is always visible at the top and scrolls away naturally with the page.
 
