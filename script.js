@@ -169,6 +169,10 @@ $('finalModal').addEventListener('click',e=>{
 });
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>closeModal(b.dataset.close)));
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal(m.id)}));
+const supportNavLink=$('supportNavLink');
+if(supportNavLink)supportNavLink.addEventListener('click',e=>{e.preventDefault();openModal('supportModal')});
+const headerHelpButton=$('headerHelpButton');
+if(headerHelpButton)headerHelpButton.addEventListener('click',()=>openModal('supportModal'));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelectorAll('.modal.open').forEach(m=>closeModal(m.id))}});
 // Navigation is always visible at the top and scrolls away naturally with the page.
 

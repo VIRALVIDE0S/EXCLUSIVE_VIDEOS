@@ -25,7 +25,7 @@
 <header class="header">
   <a class="logo" href="#home"><span class="logo-symbol">S<span>M</span></span><span>STUDY<em>MATERIAL</em></span></a>
   
-  <nav id="nav"><a class="current" href="#home">Home</a><a href="#videoGallery">Video Gallery</a><a href="#catalog">Folders</a><a href="#recent">Recent Sales</a><a href="#footer">Support</a><span class="age">18+ ONLY</span></nav>
+  <nav id="nav"><a class="current" href="#home">Home</a><a href="#videoGallery">Video Gallery</a><a href="#catalog">Folders</a><a href="#recent">Recent Sales</a><a href="#footer" id="supportNavLink">Support</a><button type="button" class="header-help-button" id="headerHelpButton">NEED HELP? <b>↗</b></button><span class="age">18+ ONLY</span></nav>
 </header>
 
 <main>
@@ -41,8 +41,8 @@
 </div><div class="bot-support-cta">
   <div class="bot-cta-copy">
     <span class="eyebrow">OFFICIAL TELEGRAM BOT</span>
-    <h3>Need help with your <i>order?</i></h3>
-    <p>For order assistance and updates, contact our official LUSTYLAILAbot. Browse and purchase exclusive video folders directly on this website.</p>
+    <h3>Need any <i>help or information?</i></h3>
+    <p>Need guidance on how to choose or get your folders? Chat with us directly on Telegram: <strong>@LustyLailabot</strong>. We will help you with the process.</p>
   </div>
   <a class="bot-cta-button" href="https://t.me/LustyLailabot" target="_blank" rel="noopener">OPEN LUSTYLAILAbot <b>↗</b></a>
 </div></section>
@@ -113,6 +113,16 @@
 </main>
 
 <footer id="footer"><a class="logo small-logo" href="#home"><span class="logo-symbol">S<span>M</span></span><span>STUDY<em>MATERIAL</em></span></a><p>PRIVATE COLLECTION <b>·</b> EXCLUSIVE FOLDERS <b>·</b> KEEP IT PERSONAL</p><span>© STUDY MATERIAL</span></footer>
+
+<!-- Support popup -->
+<div class="modal" id="supportModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="supportModalTitle"><div class="modal-card support-modal-card">
+  <button class="modal-close" data-close="supportModal" aria-label="Close support popup">×</button>
+  <span class="eyebrow">WE ARE HERE TO HELP</span>
+  <h2 id="supportModalTitle">Need any <i>help?</i></h2>
+  <p class="support-modal-copy">Need information, have a question, or want a step-by-step guide on how to get your folders? You can contact us directly through our official Telegram bot.</p>
+  <div class="support-bot-highlight"><span>OFFICIAL TELEGRAM SUPPORT</span><strong>@LustyLailabot</strong></div>
+  <a class="modal-primary support-modal-button" href="https://t.me/LustyLailabot" target="_blank" rel="noopener">CHAT WITH US ON TELEGRAM <span>↗</span></a>
+</div></div>
 
 <!-- Step 1: order review popup -->
 <div class="modal" id="reviewModal" aria-hidden="true"><div class="modal-card">
