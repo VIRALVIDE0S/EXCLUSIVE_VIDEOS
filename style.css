@@ -294,16 +294,16 @@ body{padding-top:0!important}
 
 
 /* Featured ₹49 exclusive membership panel */
-.membership-feature{position:relative;display:flex;align-items:center;justify-content:space-between;gap:26px;margin:30px auto 42px;padding:clamp(22px,3.5vw,36px);border:1px solid #ff5278;border-left:5px solid #ff5278;border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 5% 0%,#65132f 0%,#260b18 42%,#10070e 100%);box-shadow:0 0 28px #ff174433,inset 0 0 26px #ff174411}
+.membership-feature{position:relative;box-sizing:border-box;width:calc(100% - 64px);max-width:1500px;display:flex;align-items:center;justify-content:space-between;gap:26px;margin:30px auto 42px;padding:clamp(22px,3.5vw,36px);border:1px solid #ff5278;border-left:5px solid #ff5278;border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 5% 0%,#65132f 0%,#260b18 42%,#10070e 100%);box-shadow:0 0 28px #ff174433,inset 0 0 26px #ff174411}
 .membership-feature:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#ff315b0c 70%,transparent);pointer-events:none}
 .membership-feature-copy{position:relative;z-index:1;max-width:760px}
 .membership-kicker{color:#ff9caf;font-size:10px;font-weight:900;letter-spacing:2px}
 .membership-feature h2{margin:10px 0 9px;color:#fff;font:700 clamp(25px,3.5vw,40px)/1.12 Oswald,sans-serif;letter-spacing:.3px}
-.membership-feature h2 i{display:inline-block;color:#ff7895;font-family:"Playfair Display",serif}
+.membership-feature h2 .membership-price{display:block;margin-top:5px;color:#ff7895;font:700 clamp(25px,3vw,36px)/1.1 Oswald,sans-serif;letter-spacing:.5px}
 .membership-feature p{max-width:720px;margin:0;color:#f0d4dd;font-size:13px;line-height:1.75}
 .membership-validity{display:inline-block;margin-top:14px;color:#ff9caf;font-size:9px;font-weight:900;letter-spacing:1.5px}
 .membership-join-button{position:relative;z-index:1;display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;gap:18px;min-width:220px;padding:17px 21px;border:1px solid #ff9caf;border-radius:7px;background:linear-gradient(105deg,#ff1748,#a90034);color:#fff;text-decoration:none;font-size:11px;font-weight:900;letter-spacing:1px;box-shadow:0 0 24px #ff174477;transition:.2s}
 .membership-join-button:hover{transform:translateY(-3px);box-shadow:0 0 34px #ff174499}
 .membership-join-button b{font-size:19px}
-@media(max-width:700px){.membership-feature{align-items:stretch;flex-direction:column;margin:22px auto 32px;padding:22px 18px}.membership-join-button{width:100%;box-sizing:border-box}}
+@media(max-width:700px){.membership-feature{width:calc(100% - 28px);max-width:none;align-items:stretch;flex-direction:column;margin:22px auto 32px;padding:22px 18px}.membership-join-button{width:100%;box-sizing:border-box}}
 .order-clipboard-fallback{width:100%;min-height:150px;margin-top:14px;padding:12px;border:1px solid #84314c;border-radius:6px;background:#090509;color:#f7dce4;font:11px/1.6 monospace;resize:vertical;box-sizing:border-box}
