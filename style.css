@@ -292,3 +292,13 @@ body{padding-top:0!important}
 .gdrive-highlight .gdrive-kicker{color:#ff7894;font-size:9px;font-weight:900;letter-spacing:1.5px}
 .gdrive-highlight strong{color:#fff;font-size:13px;line-height:1.55;letter-spacing:.15px}
 .gdrive-highlight small{color:#e8c3ce;font-size:10px;line-height:1.55}
+
+
+/* Prominent Google Drive delivery callout */
+.catalog-trust-note.gdrive-highlight{display:flex!important;flex-direction:column!important;align-items:flex-start;gap:10px!important;width:100%;box-sizing:border-box;margin:18px 0 22px!important;padding:20px 22px!important;border:1px solid #ff5278!important;border-left:5px solid #ff5278!important;border-radius:10px!important;background:radial-gradient(ellipse at 0 0,#4a1028 0%,#210b17 48%,#10070e 100%)!important;box-shadow:0 0 26px #ff174433,inset 0 0 24px #ff174411!important;color:#fff!important}
+.gdrive-highlight .gdrive-kicker{display:inline-flex;align-items:center;gap:8px;color:#ff9bb0!important;font-size:11px!important;font-weight:900!important;letter-spacing:2px!important;text-transform:uppercase}
+.gdrive-highlight strong{display:block!important;color:#fff!important;font-family:Oswald,'Arial Narrow',sans-serif!important;font-size:clamp(21px,2.5vw,30px)!important;line-height:1.25!important;letter-spacing:.35px!important;text-transform:uppercase;text-shadow:0 0 16px #ff315b55}
+.gdrive-highlight small{display:block!important;max-width:760px;color:#f0cbd5!important;font-size:12px!important;line-height:1.65!important}
+.folder-grid{min-height:150px!important;align-content:start!important}
+.folder-grid .folder{min-height:54px}
+@media(max-width:580px){.catalog-trust-note.gdrive-highlight{padding:16px!important}.gdrive-highlight strong{font-size:21px!important}.gdrive-highlight small{font-size:11px!important}}

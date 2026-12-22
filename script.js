@@ -105,7 +105,7 @@ lockForAge();
 function amount(n){if(n<1)return null;if(n===1)return 100;if(n<=5)return 300;if(n<=10)return 500;if(n<=20)return 700;return 1000;}
 function sorted(){return [...selected].sort((a,b)=>a-b)}
 function render(){
- const q=$('search').value.trim().toLowerCase();
+ const q=($('search')?.value||'').trim().toLowerCase();
  grid.innerHTML='';
  folders.forEach((folder,index)=>{
   const i=index+1,title=folder.name;
@@ -143,7 +143,8 @@ $('search').addEventListener('input',render);
 $('clearSelection').addEventListener('click',()=>{selected.clear();render()});
 $('selectAll').addEventListener('click',()=>{for(let i=1;i<=folders.length;i++)selected.add(i);render()});
 $('reviewOrder').addEventListener('click',()=>{updateOrder();openModal('reviewModal')});
-$('toDetails').addEventListener('click',()=>{closeModal('reviewModal');openModal('paymentModal')});
+$('toDetails').type='button';
+$('toDetails').addEventListener('click',event=>{event.preventDefault();updateOrder();closeModal('reviewModal');openModal('paymentModal');});
 $('copyUpi').addEventListener('click',async()=>{
  try{await navigator.clipboard.writeText(UPI_ID);$('copyUpi').textContent='COPIED ✓'}catch(e){alert('UPI ID: '+UPI_ID)}
 });
@@ -219,8 +220,7 @@ if(supportNavLink)supportNavLink.addEventListener('click',e=>{e.preventDefault()
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelectorAll('.modal.open').forEach(m=>closeModal(m.id))}});
 // Navigation is always visible at the top and scrolls away naturally with the page.
 
-render();
-
+try { render(); } catch (error) { console.error('Folder list render failed:', error); }
 
 // In-page image viewer: arrows, keyboard and touch-swipe navigation.
 const gallerySets={
@@ -258,13 +258,14 @@ lightbox.addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-to
   {name:'HACKS DEMO',start:6},
   {name:'SHORTCUTS DEMO',start:11},
   {name:'OVERWATCH DEMO',start:16},
-  {name:'VALORANT DEMO',start:21}
+  {name:'VALORANT DEMO',start:21},
+  {name:'OMEN DEMO',start:25,count:6}
  ];
  function openCategory(index){
   const category=categories[index]; if(!category)return;
   categoryTitle.innerHTML=category.name.replace(' DEMO',' <i>DEMO</i>');
   categoryGrid.innerHTML='';
-  for(let i=0;i<5;i++){
+  for(let i=0;i<(category.count||5);i++){
    const n=category.start+i;
    const tile=document.createElement('button');
    tile.type='button'; tile.className='video-tile'; tile.dataset.videoIndex=String(n);
