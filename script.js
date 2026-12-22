@@ -189,6 +189,26 @@ function attachTawkOrderAndOpen(){
  if(window.Tawk_API&&typeof window.Tawk_API.setAttributes==='function'){
   window.Tawk_API.setAttributes(attrs,function(error){if(error)console.warn('tawk.to attributes could not be attached:',error)});
  }
+ // Pre-fill a ready-to-send order summary in the visitor's chat input.
+ // The visitor can review/edit it and press Send; tawk.to does not auto-send it.
+ if(window.Tawk_API&&typeof window.Tawk_API.setChatInputMessage==='function'&&order.orderId){
+  const chatMessage=[
+   'Hi! I have submitted my order and payment details. Please verify my order.',
+   '',
+   `Order ID: ${order.orderId}`,
+   `Selected folders: ${order.folders||'Not specified'}`,
+   `Total folders: ${order.folderCount||'Not specified'}`,
+   `Total amount: ${order.amount||'Not specified'}`,
+   `Contact ID: ${order.contactId||'Not provided'}`,
+   `Username: ${order.username||'Not provided'}`,
+   `Payment reference: ${order.paymentReference||'Not provided'}`,
+   '',
+   'I can attach my payment screenshot here if required.'
+  ].join('\n');
+  window.Tawk_API.setChatInputMessage(chatMessage,function(error){
+   if(error)console.warn('tawk.to chat message could not be pre-filled:',error);
+  });
+ }
  if(window.Tawk_API&&typeof window.Tawk_API.maximize==='function')window.Tawk_API.maximize();
 }
 window.Tawk_API=window.Tawk_API||{};
