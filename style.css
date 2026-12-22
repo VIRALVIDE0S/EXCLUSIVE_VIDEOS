@@ -285,3 +285,10 @@ body{padding-top:0!important}
 .final-link{justify-content:center;align-items:center;gap:12px;border:1px solid #ff8299;border-radius:6px;background:linear-gradient(105deg,#ff1748,#a90034);color:#fff;font-weight:900;letter-spacing:1px}
 .tawk-open-button:focus-visible{outline:2px solid #ff9caf;outline-offset:3px}
 @media(max-width:580px){.bot-support-cta .bot-cta-button{width:100%;white-space:normal}.support-modal-button{font-size:10px;padding:14px 12px}}
+
+
+/* Highlighted direct Google Drive delivery promise */
+.catalog-trust-note.gdrive-highlight{display:flex;flex-direction:column;gap:6px;margin-top:14px;padding:13px 15px;border:1px solid #b52b50;border-left:3px solid #ff5478;border-radius:7px;background:linear-gradient(105deg,#2a0b18,#160810 72%);box-shadow:0 0 20px #ff174422;color:#fff}
+.gdrive-highlight .gdrive-kicker{color:#ff7894;font-size:9px;font-weight:900;letter-spacing:1.5px}
+.gdrive-highlight strong{color:#fff;font-size:13px;line-height:1.55;letter-spacing:.15px}
+.gdrive-highlight small{color:#e8c3ce;font-size:10px;line-height:1.55}

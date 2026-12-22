@@ -75,7 +75,7 @@
 </section>
 
 <section class="catalog-section section-wrap" id="catalog">
-  <div class="section-heading"><div><span class="eyebrow">ONE-TIME VIDEO FOLDER PURCHASES</span><h2>Buy video <i>folders.</i></h2><p class="catalog-choice-note">Choose any folder you want.</p><p class="section-intro">Browse and purchase individual video folders. Each folder contains approximately 120–150 videos.</p><p class="catalog-trust-note">All payment steps and folder delivery are handled through our official LUSTYLAILAbot. Purchase with complete confidence.</p></div><div class="cart-status" id="cartStatus">YOUR CART <b id="cartCount">0</b></div></div>
+  <div class="section-heading"><div><span class="eyebrow">ONE-TIME VIDEO FOLDER PURCHASES</span><h2>Buy video <i>folders.</i></h2><p class="catalog-choice-note">Choose any folder you want.</p><p class="section-intro">Browse and purchase individual video folders. Each folder contains approximately 120–150 videos.</p><p class="catalog-trust-note gdrive-highlight"><span class="gdrive-kicker">✦ DIRECT GOOGLE DRIVE DELIVERY</span><strong>Get a DIRECT Google Drive link to your selected folders after payment verification.</strong><small>No waiting for manual file transfers — your selected folder links will be shared with you directly in live chat.</small></p></div><div class="cart-status" id="cartStatus">YOUR CART <b id="cartCount">0</b></div></div>
   <div class="catalog-layout">
     <div class="catalog-main">
       <div class="catalog-toolbar"><div class="searchbox"><span>⌕</span><input id="search" type="search" placeholder="Find a folder by number or name"></div><div class="bulk-actions"><button id="selectAll">SELECT ALL 81</button><button id="clearSelection">REMOVE ALL</button></div></div>
@@ -126,7 +126,7 @@
   <button class="modal-close" data-close="supportModal" aria-label="Close support popup">×</button>
   <span class="eyebrow">QUICK STEP-BY-STEP GUIDE</span>
   <h2 id="supportModalTitle">Follow the instructions to get your <i>personally selected folders.</i></h2>
-  <video class="support-help-video" id="supportHelpVideo" src="help.mp4" controls autoplay muted playsinline preload="metadata"></video>
+  <video class="support-help-video" id="supportHelpVideo" src="help.mp4" controls controlsList="nodownload noremoteplayback" autoplay muted playsinline preload="metadata"></video>
   <button class="modal-primary support-modal-button tawk-open-button" type="button">NEED MORE HELP? CHAT WITH US DIRECTLY <span>↗</span></button>
 </div></div>
 
@@ -139,18 +139,9 @@
   <button class="modal-primary" id="toDetails">CONTINUE <span>→</span></button>
 </div></div>
 
-<!-- Step 2: buyer details popup -->
-<div class="modal" id="detailsModal" aria-hidden="true"><div class="modal-card">
-  <button class="modal-close" data-close="detailsModal">×</button><span class="eyebrow">STEP 02 / DELIVERY DETAILS</span><h2>Where should we <i>send it?</i></h2>
-  <label class="field-label">YOUR CONTACT ID <b>* REQUIRED</b><input id="tgId" placeholder="Phone number, username or another reachable contact" required maxlength="120" autocomplete="off"></label>
-  <label class="field-label">USERNAME <small>OPTIONAL</small><input id="tgUsername" placeholder="Your username (optional)"></label>
-  <div class="privacy-callout">Enter a reachable contact or delivery ID, such as your phone number, username, or another contact detail.</div>
-  <button class="modal-primary" id="toPayment">CONTINUE TO PAYMENT <span>→</span></button>
-</div></div>
-
 <!-- Step 3: payment popup -->
 <div class="modal" id="paymentModal" aria-hidden="true"><div class="modal-card payment-modal-card">
-  <button class="modal-close" data-close="paymentModal">×</button><span class="eyebrow">STEP 03 / SECURE YOUR ORDER</span><h2>Make it <i>official.</i></h2>
+  <button class="modal-close" data-close="paymentModal">×</button><span class="eyebrow">STEP 02 / SECURE YOUR ORDER</span><h2>Make it <i>official.</i></h2>
   <div class="pay-layout"><div class="qr-wrap"><span>SCAN & PAY</span><img src="upi.png" alt="UPI QR code"><b>₹<span id="payAmount">100</span></b></div><div class="pay-info"><small>PAY TO</small><h3>Gyan Kumar Gupta</h3><p id="payUpi">santoshkumarkgg321@okhdfcbank</p><button id="copyUpi">COPY UPI ID</button><a class="upi-pay-btn" id="upiPay" href="#" role="button">PAY ₹<span id="upiPayAmount">100</span> WITH UPI APP <b>↗</b></a><div class="pay-warning">Please don't share the folders with anyone. You have paid for them, so only you must enjoy your selection. ♥</div></div></div>
   <div class="proof-fields">
     <label class="field-label">PAYMENT SCREENSHOT <small>OPTIONAL IF UTR IS ENTERED</small><input id="paymentScreenshot" type="file" accept="image/*"></label>
@@ -165,13 +156,13 @@
 <!-- Final popup: order context is attached to the tawk.to visitor session -->
 <div class="modal final-modal" id="finalModal" aria-hidden="true"><div class="modal-card final-card">
   <div class="success-mark">✓</div><span class="eyebrow">ORDER DETAILS PREPARED</span><h2>One last <i>step.</i></h2>
-  <p>Your order details are ready. Open live chat to discuss your order with our support team.</p>
+  <p>Your order details are ready. After payment verification, your selected folders will be delivered through direct Google Drive links shared in live chat.</p>
   <button class="modal-primary final-link tawk-open-button" type="button">OPEN LIVE CHAT <span>↗</span></button>
-  <small>Your selected folders, total amount and contact details will be attached to the chat session.</small>
+  <small>Your selected folders, Order ID, payment reference and total amount will be attached to the chat session.</small>
 </div></div>
 <div class="lightbox" id="lightbox" aria-hidden="true"><button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button><button class="lightbox-arrow prev" id="lightboxPrev" aria-label="Previous image">‹</button><img id="lightboxImage" src="" alt="Expanded preview"><button class="lightbox-arrow next" id="lightboxNext" aria-label="Next image">›</button><div class="lightbox-caption" id="lightboxCaption"></div></div>
 <div class="demo-category-modal" id="demoCategoryModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="demoCategoryTitle"><button type="button" class="demo-category-close" id="demoCategoryClose" aria-label="Close category">×</button><div class="demo-category-modal-content"><span class="eyebrow">DEMO COLLECTION</span><h2 id="demoCategoryTitle">CATEGORY <i>DEMOS</i></h2><p class="demo-category-subtitle">Choose any preview to play it.</p><div class="demo-video-grid" id="demoVideoGrid"></div></div></div>
-<div class="video-modal" id="videoModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Video preview player"><button type="button" class="video-modal-close" id="videoModalClose" aria-label="Close video">×</button><div class="video-modal-content"><video id="previewVideo" controls playsinline preload="none"></video><p id="videoModalCaption">DEMO VIDEO PREVIEW</p></div></div>
+<div class="video-modal" id="videoModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Video preview player"><button type="button" class="video-modal-close" id="videoModalClose" aria-label="Close video">×</button><div class="video-modal-content"><video id="previewVideo" controls controlsList="nodownload noremoteplayback" playsinline preload="none"></video><p id="videoModalCaption">DEMO VIDEO PREVIEW</p></div></div>
 <script src="script.js"></script>
 <!-- tawk.to live support widget -->
 <script type="text/javascript">
