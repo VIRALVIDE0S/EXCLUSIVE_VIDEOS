@@ -257,9 +257,9 @@ lightbox.addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-to
   {name:'EXCLUSIVE DESI LEAKS DEMO',start:1},
   {name:'M0M_S0N DEMO',start:6},
   {name:'BR0_SIS DEMO',start:11},
-  {name:'SLEEPING SPYY',start:16},
-  {name:'QCUCK-FANTASY',start:21},
-  {name:'RXPE',start:26,count:5}
+  {name:'SLEEPING SPYY DEMO',start:16},
+  {name:'QCUCK-FANTASY DEMO',start:21},
+  {name:'RXPE DEMO',start:26,count:5}
  ];
  function openCategory(index){
   const category=categories[index]; if(!category)return;
