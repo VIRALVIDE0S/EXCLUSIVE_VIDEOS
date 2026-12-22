@@ -273,3 +273,15 @@ body{padding-top:0!important}
  .demo-category-button{min-height:122px !important;padding:20px 22px !important}
  .demo-category-name{font-size:24px !important}
 }
+
+
+/* tawk.to support CTA — integrated with the site's dark crimson visual system */
+.bot-support-cta .bot-cta-button,
+.support-modal-button,
+.final-link{font-family:inherit;appearance:none;cursor:pointer}
+.bot-support-cta .bot-cta-button{min-height:52px;padding:15px 22px;border-radius:7px;letter-spacing:1.2px}
+.support-modal-button{justify-content:center;align-items:center;gap:12px;border:1px solid #ff7890;border-radius:6px;background:linear-gradient(105deg,#ff1748,#a90034);color:#fff;font-size:10px;font-weight:900;letter-spacing:1px;box-shadow:0 0 20px #ff174455}
+.support-modal-button:hover,.final-link:hover{filter:brightness(1.12);box-shadow:0 0 28px #ff174477}
+.final-link{justify-content:center;align-items:center;gap:12px;border:1px solid #ff8299;border-radius:6px;background:linear-gradient(105deg,#ff1748,#a90034);color:#fff;font-weight:900;letter-spacing:1px}
+.tawk-open-button:focus-visible{outline:2px solid #ff9caf;outline-offset:3px}
+@media(max-width:580px){.bot-support-cta .bot-cta-button{width:100%;white-space:normal}.support-modal-button{font-size:10px;padding:14px 12px}}
