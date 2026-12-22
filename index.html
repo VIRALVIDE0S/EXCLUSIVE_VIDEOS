@@ -45,16 +45,15 @@
 </section>
 
 <section class="video-gallery-section section-wrap" id="videoGallery">
-  <div class="section-heading"><div><span class="eyebrow">A QUICK LOOK</span><h2>Choose your <i>demo category.</i></h2><p class="section-intro">Select a category to explore its five demo previews.</p></div><span class="heading-note">6 DEMO CATEGORIES</span></div>
+  <div class="section-heading"><div><span class="eyebrow">A QUICK LOOK</span><h2>Choose your <i>demo category.</i></h2><p class="section-intro">Select a category to explore its five demo previews.</p></div><span class="heading-note">5 DEMO CATEGORIES</span></div>
   <div class="demo-category-grid">
-    <button class="demo-category-button" type="button" data-demo-category="0"><span class="demo-category-number">01</span><span class="demo-category-name">EXCLUSIVE DESI<br>LEAKS DEMO</span><span class="demo-category-action">VIEW 5 DEMOS ↗</span></button>
-    <button class="demo-category-button" type="button" data-demo-category="1"><span class="demo-category-number">02</span><span class="demo-category-name">M0M_S0N DEMO</span><span class="demo-category-action">VIEW 5 DEMOS ↗</span></button>
-    <button class="demo-category-button" type="button" data-demo-category="2"><span class="demo-category-number">03</span><span class="demo-category-name">BR0_SIS DEMO</span><span class="demo-category-action">VIEW 5 DEMOS ↗</span></button>
-    <button class="demo-category-button" type="button" data-demo-category="3"><span class="demo-category-number">04</span><span class="demo-category-name">SLEEPING, SPY DEMO</span><span class="demo-category-action">VIEW 5 DEMOS ↗</span></button>
-    <button class="demo-category-button" type="button" data-demo-category="4"><span class="demo-category-number">05</span><span class="demo-category-name">QUCK-HOLD DEMO</span><span class="demo-category-action">VIEW 5 DEMOS ↗</span></button>
-    <button class="demo-category-button" type="button" data-demo-category="5"><span class="demo-category-number">06</span><span class="demo-category-name">RXPE DEMO</span><span class="demo-category-action">VIEW 5 DEMOS ↗</span></button>
+    <button class="demo-category-button" type="button" data-demo-category="0"><span class="demo-category-number">01</span><span class="demo-category-name">EXCLUSIVE CHEATS<br>LEAKS DEMO</span><span class="demo-category-action">VIEW 5 DEMOS ↗</span></button>
+    <button class="demo-category-button" type="button" data-demo-category="1"><span class="demo-category-number">02</span><span class="demo-category-name">HACKS DEMO</span><span class="demo-category-action">VIEW 5 DEMOS ↗</span></button>
+    <button class="demo-category-button" type="button" data-demo-category="2"><span class="demo-category-number">03</span><span class="demo-category-name">SHORTCUTS DEMO</span><span class="demo-category-action">VIEW 5 DEMOS ↗</span></button>
+    <button class="demo-category-button" type="button" data-demo-category="3"><span class="demo-category-number">04</span><span class="demo-category-name">OVERWATCH DEMO</span><span class="demo-category-action">VIEW 5 DEMOS ↗</span></button>
+    <button class="demo-category-button" type="button" data-demo-category="4"><span class="demo-category-number">05</span><span class="demo-category-name">VALORANT DEMO</span><span class="demo-category-action">VIEW 5 DEMOS ↗</span></button>
   </div>
-  <div class="gallery-premium-cta"><p><strong>Want the complete collection?</strong> Explore our premium and exclusive FOLDERS.</p><a href="#vipGroup" class="premium-scroll-button">GET YOUR FOLDERS NOW <b>↓</b></a></div>
+  <div class="gallery-premium-cta"><p><strong>Want the complete collection?</strong> Explore our premium membership and exclusive folders.</p><a href="#vipGroup" class="premium-scroll-button">JOIN PREMIUM MEMBERSHIP <b>↓</b></a></div>
 </section>
 
 
@@ -128,7 +127,7 @@
   <span class="eyebrow">QUICK STEP-BY-STEP GUIDE</span>
   <h2 id="supportModalTitle">Follow the instructions to get your <i>personally selected folders.</i></h2>
   <video class="support-help-video" id="supportHelpVideo" src="help.mp4" controls autoplay muted playsinline preload="metadata"></video>
-  <a class="modal-primary support-modal-button" href="https://t.me/LustyLailabot" target="_blank" rel="noopener">NEED MORE HELP? DIRECTLY CHAT WITH ME <span>↗</span></a>
+  <a class="modal-primary support-modal-button" id="openTawkSupport" href="#live-chat">NEED MORE HELP? DIRECTLY CHAT WITH ME <span>↗</span></a>
 </div></div>
 
 <!-- Step 1: order review popup -->
@@ -166,12 +165,28 @@
 <!-- Final popup: only place where the Telegram destination is exposed -->
 <div class="modal final-modal" id="finalModal" aria-hidden="true"><div class="modal-card final-card">
   <div class="success-mark">✓</div><span class="eyebrow">ORDER DETAILS PREPARED</span><h2>One last <i>step.</i></h2>
-  <p>Your order details are ready. Continue to Telegram to discuss and complete your order with the admin.</p>
-  <a class="modal-primary final-link" href="https://t.me/LustyLailabot" target="_blank" rel="noopener">CONTINUE TO TELEGRAM <span>↗</span></a>
-  <small>Your order details will be prepared for Telegram. The admin will guide you through the next step in chat.</small>
+  <p>Your order details are ready. Open live chat and our support team will help you with the next step.</p>
+  <a class="modal-primary final-link" id="openOrderTawkChat" href="#live-chat">OPEN LIVE CHAT <span>↗</span></a>
+  <small>Your selected folders and order amount will be shared with our support team in this chat.</small>
 </div></div>
 <div class="lightbox" id="lightbox" aria-hidden="true"><button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button><button class="lightbox-arrow prev" id="lightboxPrev" aria-label="Previous image">‹</button><img id="lightboxImage" src="" alt="Expanded preview"><button class="lightbox-arrow next" id="lightboxNext" aria-label="Next image">›</button><div class="lightbox-caption" id="lightboxCaption"></div></div>
 <div class="demo-category-modal" id="demoCategoryModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="demoCategoryTitle"><button type="button" class="demo-category-close" id="demoCategoryClose" aria-label="Close category">×</button><div class="demo-category-modal-content"><span class="eyebrow">DEMO COLLECTION</span><h2 id="demoCategoryTitle">CATEGORY <i>DEMOS</i></h2><p class="demo-category-subtitle">Choose any preview to play it.</p><div class="demo-video-grid" id="demoVideoGrid"></div></div></div>
 <div class="video-modal" id="videoModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Video preview player"><button type="button" class="video-modal-close" id="videoModalClose" aria-label="Close video">×</button><div class="video-modal-content"><video id="previewVideo" controls playsinline preload="none"></video><p id="videoModalCaption">DEMO VIDEO PREVIEW</p></div></div>
 <script src="script.js"></script>
+
+<!-- tawk.to live support widget -->
+<script type="text/javascript">
+window.Tawk_API = window.Tawk_API || {};
+window.Tawk_API.customStyle = { zIndex: 1000 };
+(function () {
+  var s1 = document.createElement("script");
+  var s0 = document.getElementsByTagName("script")[0];
+  s1.async = true;
+  s1.src = "https://embed.tawk.to/6b29606decafc141bddbda50/default";
+  s1.charset = "UTF-8";
+  s1.setAttribute("crossorigin", "*");
+  s0.parentNode.insertBefore(s1, s0);
+})();
+</script>
+
 </body></html>
