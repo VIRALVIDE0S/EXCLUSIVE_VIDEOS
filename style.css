@@ -307,3 +307,20 @@ body{padding-top:0!important}
 .membership-join-button b{font-size:19px}
 @media(max-width:700px){.membership-feature{width:calc(100% - 28px);max-width:none;align-items:stretch;flex-direction:column;margin:22px auto 32px;padding:22px 18px}.membership-join-button{width:100%;box-sizing:border-box}}
 .order-clipboard-fallback{width:100%;min-height:150px;margin-top:14px;padding:12px;border:1px solid #84314c;border-radius:6px;background:#090509;color:#f7dce4;font:11px/1.6 monospace;resize:vertical;box-sizing:border-box}
+
+
+/* Payment handoff redesign */
+.payment-delivery-note{margin:18px 0 14px;padding:18px 16px;border:1px solid rgba(255,80,120,.32);border-radius:12px;background:linear-gradient(135deg,rgba(255,23,71,.09),rgba(255,255,255,.025));}
+.delivery-note-kicker{display:block;color:#ff91aa;font-size:10px;font-weight:900;letter-spacing:2px;margin-bottom:10px}
+.payment-delivery-note h3{font:700 25px/1.1 'Oswald',sans-serif;margin:0 0 9px;color:#fff}
+.payment-delivery-note p{font-size:13px;line-height:1.7;color:#cbb9c2;margin:0 0 15px}
+.payment-fallback-copy{display:grid;gap:5px;padding:12px;border-radius:8px;background:#10070d;border:1px solid #482033}
+.payment-fallback-copy b{font-size:12px;color:#fff}.payment-fallback-copy span{font-size:11px;line-height:1.5;color:#bdaab4}
+.payment-note-foot{line-height:1.7;margin-top:10px}
+.gallery-video-thumb{display:block;width:100%;height:155px;object-fit:cover;background:#080408;opacity:.9}
+.preview:has(.gallery-video-thumb),.sales-grid a:has(.gallery-video-thumb){position:relative;isolation:isolate}
+.video-preview-badge{position:absolute!important;top:10px;right:9px;z-index:2;padding:7px 9px!important;border:1px solid #ff7895;border-radius:5px;background:rgba(180,0,52,.9);color:#fff!important;font-size:9px!important;font-weight:900;letter-spacing:1.2px!important;box-shadow:0 0 18px #ff174499}
+.preview:has(.gallery-video-thumb)>span:last-child,.sales-grid a:has(.gallery-video-thumb)>span:last-child{font-weight:900;color:#fff}
+#lightboxVideo{max-width:min(100%,1100px);max-height:calc(100dvh - 145px);border:1px solid #ff5276;border-radius:8px;background:#000;box-shadow:0 0 35px #ff174455}
+#lightboxVideo[hidden],#lightboxImage[hidden]{display:none!important}
+@media(max-width:580px){.gallery-video-thumb{height:112px}.sales-grid .gallery-video-thumb{height:115px}.payment-delivery-note{padding:15px 13px}}
