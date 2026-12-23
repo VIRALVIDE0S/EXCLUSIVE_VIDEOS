@@ -172,18 +172,15 @@ $('sendOrderToTelegram').addEventListener('click',async()=>{
  if(!selected.size){alert('Please select at least one folder first.');return}
  const summary=makeOrderSummary();
  $('orderClipboardFallback').value=summary;
- // Open Telegram directly from the user gesture so popup blockers do not prevent it.
- const telegramWindow=window.open('https://t.me/lustylailabot?start=website_order','_blank','noopener');
  try{
   await navigator.clipboard.writeText(summary);
-  $('telegramHandoffMessage').textContent='Your order details have been copied. In Telegram, tap Start, paste the copied summary and send it to the bot.';
+  $('telegramHandoffMessage').innerHTML='Your order details have been copied. Open our Telegram bot, tap <b>Start</b>, then paste and send the copied summary. Our bot will automatically verify your payment and send you the direct Google Drive links to your purchased folders.';
   $('orderClipboardFallback').hidden=true;$('copyOrderSummary').hidden=true;
  }catch(error){
   $('orderClipboardFallback').hidden=false;$('copyOrderSummary').hidden=false;
-  $('telegramHandoffMessage').textContent='Clipboard access was blocked by your browser. Copy the order summary below, then paste it into the Telegram bot after tapping Start.';
+  $('telegramHandoffMessage').innerHTML='Your browser could not copy the order details automatically. Copy the summary below, open our Telegram bot, tap <b>Start</b>, then paste and send it. Our bot will automatically verify your payment and send you the direct Google Drive links to your purchased folders.';
  }
  closeModal('paymentModal');openModal('finalModal');
- if(!telegramWindow){$('telegramHandoffMessage').textContent+=' If Telegram did not open, use the Open Telegram Bot link below.';}
 });
 $('copyOrderSummary').addEventListener('click',async()=>{
  try{await navigator.clipboard.writeText($('orderClipboardFallback').value);$('copyOrderSummary').textContent='COPIED ✓'}

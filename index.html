@@ -151,29 +151,29 @@
   <button class="modal-close" data-close="paymentModal">×</button><span class="eyebrow">STEP 02 / SECURE YOUR ORDER</span><h2>Make it <i>official.</i></h2>
   <div class="pay-layout"><div class="qr-wrap"><span>SCAN & PAY</span><img src="upi.png" alt="UPI QR code"><b>₹<span id="payAmount">100</span></b></div><div class="pay-info"><small>PAY TO</small><h3>Gyan Kumar Gupta</h3><p id="payUpi">santoshkumarkgg321@okhdfcbank</p><button id="copyUpi">COPY UPI ID</button><a class="upi-pay-btn" id="upiPay" href="#" role="button">PAY ₹<span id="upiPayAmount">100</span> WITH UPI APP <b>↗</b></a><div class="pay-warning">Please don't share the folders with anyone. You have paid for them, so only you must enjoy your selection. ♥</div></div></div>
   <div class="payment-delivery-note">
-    <span class="delivery-note-kicker">✦ AUTOMATIC ORDER HANDOFF</span>
+    <span class="delivery-note-kicker">✦ AUTOMATIC FOLDER DELIVERY</span>
     <h3>You're almost there!</h3>
-    <p>After completing your payment, continue to our Telegram bot. Your selected folder names, Order ID and order total will be copied so you can paste the details directly in the chat.</p>
-    <div class="payment-fallback-copy"><b>Not redirected automatically?</b><span>Tap the button below to open our bot and send your order details.</span></div>
+    <p>Once your payment is confirmed, you'll be redirected to your links page automatically. Your purchased folders' direct Google Drive links will be ready for you there.</p>
+    <div class="payment-fallback-copy"><b>Not redirected to your links page?</b><span>If your links don't appear automatically, use the button below to continue.</span></div>
   </div>
-  <button class="modal-primary" id="sendOrderToTelegram">PAYMENT DONE? CONTINUE TO BOT <span>→</span></button>
-  <p class="modal-muted tiny payment-note-foot">Telegram will ask you to tap Start. Then paste the copied order summary and send it. This button does not independently verify your bank payment.</p>
+  <button class="modal-primary" id="sendOrderToTelegram">NOT REDIRECTED? CONTINUE <span>→</span></button>
+  <p class="modal-muted tiny payment-note-foot">Use this only if your automatic redirect or folder delivery does not work.</p>
 </div></div>
 
 
-<!-- Final popup: continue to the official Telegram bot for order assistance -->
+<!-- Fallback popup: shown only when automatic redirect or delivery does not happen -->
 <div class="modal final-modal" id="finalModal" aria-hidden="true"><div class="modal-card final-card">
   <div class="success-mark">✓</div><span class="eyebrow">ORDER DETAILS PREPARED</span><h2>One last <i>step.</i></h2>
-  <p id="telegramHandoffMessage">Your order details have been copied. In Telegram, tap <b>Start</b>, paste the copied summary and send it to our bot.</p>
+  <p id="telegramHandoffMessage">Your order details have been copied. Open our Telegram bot, tap <b>Start</b>, then paste and send the copied summary. Our bot will automatically verify your payment and send you the direct Google Drive links to your purchased folders.</p>
   <textarea id="orderClipboardFallback" class="order-clipboard-fallback" readonly aria-label="Order summary to copy" hidden></textarea>
   <button class="modal-primary" id="copyOrderSummary" type="button" hidden>COPY ORDER SUMMARY <span>▣</span></button>
   <a class="modal-primary final-link" id="openTelegramBot" href="https://t.me/lustylailabot?start=website_order" target="_blank" rel="noopener noreferrer">OPEN TELEGRAM BOT <span>↗</span></a>
-  <small>Telegram requires you to tap Start and send the pasted message yourself. The website cannot read your bank payment status automatically with a static UPI QR.</small>
+  <small>Tap Start, paste your copied order details and send them in the chat.</small>
 </div></div>
 <div class="lightbox" id="lightbox" aria-hidden="true"><button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button><button class="lightbox-arrow prev" id="lightboxPrev" aria-label="Previous image">‹</button><img id="lightboxImage" src="" alt="Expanded preview"><video id="lightboxVideo" controls playsinline preload="metadata" hidden></video><button class="lightbox-arrow next" id="lightboxNext" aria-label="Next image">›</button><div class="lightbox-caption" id="lightboxCaption"></div></div>
 <div class="demo-category-modal" id="demoCategoryModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="demoCategoryTitle"><button type="button" class="demo-category-close" id="demoCategoryClose" aria-label="Close category">×</button><div class="demo-category-modal-content"><span class="eyebrow">DEMO COLLECTION</span><h2 id="demoCategoryTitle">CATEGORY <i>DEMOS</i></h2><p class="demo-category-subtitle">Choose any preview to play it.</p><div class="demo-video-grid" id="demoVideoGrid"></div></div></div>
 <div class="video-modal" id="videoModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Video preview player"><button type="button" class="video-modal-close" id="videoModalClose" aria-label="Close video">×</button><div class="video-modal-content"><video id="previewVideo" controls controlsList="nodownload noremoteplayback" playsinline preload="none"></video><p id="videoModalCaption">DEMO VIDEO PREVIEW</p></div></div>
-<script src="script.js?v=telegram-order-handoff-5"></script>
+<script src="script.js?v=automatic-delivery-fallback-6"></script>
 
 
 </body></html>
