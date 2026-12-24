@@ -576,68 +576,13 @@ input,textarea,select,[contenteditable="true"],.video-modal video,.lightbox vide
 .demo-category-number{color:#87304b!important}
 
 
-/* Final polish: clearer DEMO labels, consistent admin CTA, and premium collection panel. */
-.demo-category-name i,
-.demo-category-modal-content h2 i {
-  color: #ff3158 !important;
-  text-shadow: 0 0 14px #ff174855 !important;
-  font-style: italic;
-}
-.demo-category-meta b,
-.demo-category-action {
-  color: #ff3158 !important;
-}
-.demo-category-number {
-  color: #a90e36 !important;
-  opacity: .58 !important;
-}
-
-/* Match the FAQ admin link to the site's primary membership buttons. */
-.faq-admin-button {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 12px !important;
-  min-height: 50px !important;
-  padding: 14px 20px !important;
-  border: 1px solid #ff8299 !important;
-  border-radius: 7px !important;
-  background: linear-gradient(105deg, #ff1748, #a90034) !important;
-  color: #fff !important;
-  text-decoration: none !important;
-  font-size: 10px !important;
-  font-weight: 900 !important;
-  letter-spacing: .9px !important;
-  box-shadow: 0 0 20px #ff174455 !important;
-  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease !important;
-}
-.faq-admin-button strong,
-.faq-admin-button span { color: #fff !important; }
-.faq-admin-button:hover,
-.faq-admin-button:focus-visible {
-  transform: translateY(-2px) !important;
-  filter: brightness(1.1) !important;
-  border-color: #ff9caf !important;
-  background: linear-gradient(105deg, #ff1748, #a90034) !important;
-  box-shadow: 0 0 28px #ff174477 !important;
-}
-
-/* Refined premium 90+ GB panel copy hierarchy. */
-.mega-collection-copy h2 i { color: #ff3158 !important; }
-.mega-collection-drive strong { color: #ff3158 !important; }
-.mega-collection-tags span {
-  border-color: #8f1738 !important;
-  color: #f0d7df !important;
-}
-.mega-collection-action {
-  border-color: #8f1738 !important;
-}
-.mega-collection-button {
-  border-color: #ff8299 !important;
-  background: linear-gradient(105deg, #ff1748, #a90034) !important;
-  box-shadow: 0 0 22px #ff174455 !important;
-}
-.mega-collection-button:hover {
-  filter: brightness(1.1) !important;
-  box-shadow: 0 0 30px #ff174477 !important;
+/* Highlight the direct Google Drive benefit in the 90+ GB section. */
+.mega-collection-description .mega-drive-highlight{
+  display:inline;
+  color:#ff315f!important;
+  font-weight:900!important;
+  letter-spacing:.45px;
+  text-shadow:0 0 14px #ff174866,0 0 26px #ff174433;
+  border-bottom:1px solid #ff315f99;
+  padding-bottom:2px;
 }
