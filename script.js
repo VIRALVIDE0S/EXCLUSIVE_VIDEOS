@@ -136,3 +136,32 @@ document.querySelectorAll('video').forEach(v => v.addEventListener('contextmenu'
     else if (categoryModal.classList.contains('open')) closeCategory();
   });
 })();
+
+
+// Scroll-triggered reveals work with touch scrolling on phones and normal scrolling on desktop.
+(() => {
+  const revealTargets = document.querySelectorAll(
+    '.membership-main-card,.membership-benefit,.demo-category-button,.demo-membership-note,' +
+    '.mega-collection-cta,.how-steps article,.sales-grid > *,.faq-list details,.membership-bottom-cta'
+  );
+  if (!revealTargets.length) return;
+  revealTargets.forEach((el, index) => {
+    el.classList.add('scroll-reveal');
+    if (el.matches('.membership-benefit,.demo-category-button,.how-steps article')) {
+      el.dataset.revealDelay = String(index % 4);
+    }
+  });
+  document.body.classList.add('js-ready');
+  if (!('IntersectionObserver' in window)) {
+    revealTargets.forEach(el => el.classList.add('is-visible'));
+    return;
+  }
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
+  revealTargets.forEach(el => revealObserver.observe(el));
+})();
