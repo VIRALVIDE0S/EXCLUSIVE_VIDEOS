@@ -574,3 +574,24 @@ input,textarea,select,[contenteditable="true"],.video-modal video,.lightbox vide
 .demo-category-name i,.demo-category-modal-content h2 i{color:#b9365b!important}
 .demo-category-meta b,.demo-category-action{color:#b9365b!important}
 .demo-category-number{color:#87304b!important}
+
+
+/* Restore the site's signature COLLECTION crimson across demo and FAQ accents.
+   Replace the dull muted-ruby/champagne tones with the existing vivid crimson. */
+.demo-category-number{color:#5b1028!important;text-shadow:0 0 18px #ff18491f!important}
+.demo-category-action,
+.demo-category-meta b,
+.demo-category-name i,
+.demo-category-modal-content h2 i{color:#ff1849!important}
+.demo-category-button{border-color:#552033}
+.demo-category-button:hover,
+.demo-category-button:focus-visible{border-color:#ff1849!important;box-shadow:0 0 26px #ff184936,0 12px 30px #0008!important}
+.demo-category-button .demo-category-icon,
+.demo-category-button .category-icon,
+.demo-category-icon{color:#f0dce2!important;border-color:#713047!important}
+.demo-category-close{border-color:#ff1849!important}
+.demo-category-button:focus-visible,.demo-category-close:focus-visible{outline:2px solid #ff1849!important;outline-offset:3px}
+.faq-list summary:after{color:#ff1849!important}
+.faq-list details[open]{border-color:#8e1c3b!important;box-shadow:0 8px 24px #0005,inset 3px 0 #ff1849!important}
+.faq-admin-button{border-color:#a51b40!important;box-shadow:0 5px 18px #ff18491c!important}
+.faq-admin-button:hover,.faq-admin-button:focus-visible{border-color:#ff1849!important;box-shadow:0 9px 26px #ff18493b!important}
