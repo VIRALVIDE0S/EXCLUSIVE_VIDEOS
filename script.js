@@ -14,16 +14,12 @@ document.getElementById('leaveSite').addEventListener('click', () => {
 
 // In-page image/video viewer
 const gallerySets = {
-  previews: [
-    ...Array.from({ length: 5 }, (_, i) => ({ src: `screenshot${i + 1}.png`, label: `PREVIEW ${String(i + 1).padStart(2, '0')}`, type: 'image' })),
-    { src: 'screenshot.mp4', label: 'VIDEO PREVIEW', type: 'video' }
-  ],
   sales: [
     ...['sale.png', 'sale2.png', 'sale3.png', 'sale4.png'].map((src, i) => ({ src, label: `MEMBER / ${String(i + 1).padStart(2, '0')}`, type: 'image' })),
     { src: 'sale.mp4', label: 'MEMBERSHIP VIDEO', type: 'video' }
   ]
 };
-let activeGallery = 'previews', activeIndex = 0, touchStartX = 0;
+let activeGallery = 'sales', activeIndex = 0, touchStartX = 0;
 const lightbox = document.getElementById('lightbox');
 const image = document.getElementById('lightboxImage');
 const video = document.getElementById('lightboxVideo');
@@ -57,3 +53,86 @@ document.addEventListener('keydown', e => {
 lightbox.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
 lightbox.addEventListener('touchend', e => { const dx = e.changedTouches[0].screenX - touchStartX; if (Math.abs(dx) > 45) moveGallery(dx < 0 ? 1 : -1); }, { passive: true });
 document.querySelectorAll('video').forEach(v => v.addEventListener('contextmenu', e => e.preventDefault()));
+
+
+// Six premium demo categories, five videos per category (video1.mp4 to video30.mp4).
+(() => {
+  const categoryModal = document.getElementById('demoCategoryModal');
+  const categoryTitle = document.getElementById('demoCategoryTitle');
+  const categoryGrid = document.getElementById('demoVideoGrid');
+  const categoryClose = document.getElementById('demoCategoryClose');
+  const videoModal = document.getElementById('videoModal');
+  const player = document.getElementById('previewVideo');
+  const videoClose = document.getElementById('videoModalClose');
+  const caption = document.getElementById('videoModalCaption');
+  if (!categoryModal || !categoryGrid || !videoModal || !player || !categoryClose || !videoClose) return;
+
+  const categories = [
+    { name: 'EXCLUSIVE CHEATS LEAKS DEMO', start: 1 },
+    { name: 'HACKS DEMO', start: 6 },
+    { name: 'SHORTCUTS DEMO', start: 11 },
+    { name: 'OVERWATCH DEMO', start: 16 },
+    { name: 'VALORANT DEMO', start: 21 },
+    { name: 'OMEN DEMO', start: 26 }
+  ];
+
+  function openCategory(index) {
+    const category = categories[index];
+    if (!category) return;
+    categoryTitle.innerHTML = category.name.replace(' DEMO', ' <i>DEMO</i>');
+    categoryGrid.innerHTML = '';
+    for (let i = 0; i < 5; i++) {
+      const number = category.start + i;
+      const tile = document.createElement('button');
+      tile.type = 'button';
+      tile.className = 'video-tile';
+      tile.setAttribute('aria-label', `Play demo video ${number}`);
+      tile.innerHTML = `<video class="video-thumb" src="video${number}.mp4" muted playsinline preload="metadata"></video><span class="video-play">▶</span><span class="video-tile-label">VIDEO PREVIEW ${String(i + 1).padStart(2, '0')}</span>`;
+      const thumb = tile.querySelector('video');
+      thumb.addEventListener('loadedmetadata', () => { try { thumb.currentTime = Math.min(0.2, thumb.duration / 3); } catch (_) {} }, { once: true });
+      thumb.addEventListener('seeked', () => thumb.pause(), { once: true });
+      tile.addEventListener('click', () => openPlayer(number, category.name));
+      categoryGrid.appendChild(tile);
+    }
+    categoryModal.classList.add('open');
+    categoryModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeCategory() {
+    categoryModal.classList.remove('open');
+    categoryModal.setAttribute('aria-hidden', 'true');
+    if (!videoModal.classList.contains('open')) document.body.style.overflow = '';
+  }
+
+  async function openPlayer(number, category) {
+    player.pause();
+    player.src = `video${number}.mp4`;
+    player.load();
+    caption.textContent = `${category} · VIDEO ${String(number).padStart(2, '0')}`;
+    videoModal.classList.add('open');
+    videoModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    try { await player.play(); } catch (_) {}
+  }
+
+  function closePlayer() {
+    player.pause();
+    player.removeAttribute('src');
+    player.load();
+    videoModal.classList.remove('open');
+    videoModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = categoryModal.classList.contains('open') ? 'hidden' : '';
+  }
+
+  document.querySelectorAll('[data-demo-category]').forEach(button => button.addEventListener('click', () => openCategory(Number(button.dataset.demoCategory))));
+  categoryClose.addEventListener('click', closeCategory);
+  categoryModal.addEventListener('click', event => { if (event.target === categoryModal) closeCategory(); });
+  videoClose.addEventListener('click', closePlayer);
+  videoModal.addEventListener('click', event => { if (event.target === videoModal) closePlayer(); });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    if (videoModal.classList.contains('open')) closePlayer();
+    else if (categoryModal.classList.contains('open')) closeCategory();
+  });
+})();

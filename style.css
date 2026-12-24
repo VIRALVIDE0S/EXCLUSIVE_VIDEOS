@@ -370,3 +370,69 @@ body{padding-top:0!important}
 .membership-bottom-cta small{margin-top:13px;color:#a995a0;font-size:11px}
 @media(max-width:850px){.membership-benefit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.membership-main-card{flex-direction:column}.how-steps{grid-template-columns:1fr}}
 @media(max-width:560px){.membership-action-panel{min-width:0;width:100%;padding:19px}.membership-benefit-grid{grid-template-columns:1fr 1fr;gap:9px}.membership-benefit{padding:17px 14px}.membership-benefit h3{font-size:15px}.preview-membership-note{align-items:flex-start;flex-wrap:wrap}.preview-membership-note p{min-width:calc(100% - 45px)}.preview-membership-note a{margin-left:40px}.membership-bottom-cta{padding:34px 18px}}
+
+/* Premium demo collection + refined membership accents */
+.membership-price-large strong{color:#ead7c5!important;text-shadow:0 0 22px #c99c7650!important;letter-spacing:-1.5px}
+.membership-price-large span,.membership-price-large small{color:#c9ad9b!important}
+.demo-section{position:relative;overflow:hidden}
+.demo-category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.demo-category-button{position:relative;isolation:isolate;min-height:178px;padding:25px 24px;border:1px solid #573044;border-radius:13px;background:linear-gradient(145deg,#21111b 0%,#140b12 58%,#10080e 100%);color:#f5e9e2;text-align:left;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:11px;overflow:hidden;cursor:pointer;box-shadow:0 12px 30px #0005;transition:transform .35s cubic-bezier(.2,.75,.2,1),border-color .35s,box-shadow .35s,background .35s}
+.demo-category-button:before{content:"";position:absolute;inset:-1px;z-index:-1;background:radial-gradient(circle at 85% 12%,#b98a7028,transparent 42%),linear-gradient(120deg,transparent 25%,#fff0 42%,#fff1 50%,#fff0 58%,transparent 75%);transform:translateX(-110%);transition:transform .8s ease}
+.demo-category-button:hover,.demo-category-button:focus-visible{transform:translateY(-6px);border-color:#b88b72;box-shadow:0 18px 42px #0008,0 0 24px #a77a6020;outline:none}
+.demo-category-button:hover:before,.demo-category-button:focus-visible:before{transform:translateX(110%)}
+.demo-category-number{position:absolute;right:19px;top:8px;color:#c5a18a;font:600 52px/1 Oswald,sans-serif;opacity:.16;letter-spacing:-1px}
+.demo-category-icon{display:grid;place-items:center;width:38px;height:38px;border:1px solid #92705d;border-radius:50%;color:#d7b49b;font-size:18px;transition:transform .35s,background .35s}
+.demo-category-button:hover .demo-category-icon{transform:rotate(12deg) scale(1.08);background:#9b6d5222}
+.demo-category-name{font:600 clamp(18px,1.7vw,23px)/1.2 Oswald,sans-serif;letter-spacing:.5px;color:#f5e9e2}
+.demo-category-name i{font-family:'Playfair Display',serif;color:#d4ad91;font-weight:600}
+.demo-category-meta{display:flex;align-items:center;justify-content:space-between;width:100%;padding-top:12px;border-top:1px solid #4b2b3a;color:#bda89d;font-size:9px;font-weight:800;letter-spacing:1.7px}
+.demo-category-meta b{font-size:16px;color:#d7b49b;transition:transform .25s}
+.demo-category-button:hover .demo-category-meta b{transform:translate(3px,-3px)}
+.demo-membership-note{display:flex;align-items:center;gap:16px;margin-top:24px;padding:20px 22px;border:1px solid #634438;border-radius:12px;background:linear-gradient(110deg,#24131b,#150c12 70%);box-shadow:inset 0 1px #ffffff08}
+.demo-membership-note>span{font-size:25px;color:#d5b093}
+.demo-membership-note p{flex:1;margin:0;color:#cbbab2;font-size:13px;line-height:1.65}
+.demo-membership-note p strong{color:#f5e9e2}
+.demo-membership-note a{display:inline-flex;align-items:center;gap:12px;padding:13px 17px;border:1px solid #98725f;border-radius:6px;background:linear-gradient(110deg,#553124,#2a1720);color:#f6e9df;text-decoration:none;font-size:10px;font-weight:900;letter-spacing:1px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.demo-membership-note a:hover{transform:translateY(-3px);border-color:#d2ad92;box-shadow:0 8px 25px #0007,0 0 18px #b58b6a22}
+.demo-category-modal{position:fixed;inset:0;z-index:550;display:none;align-items:center;justify-content:center;padding:62px 22px 25px;background:#080509f2;backdrop-filter:blur(16px);overflow-y:auto}
+.demo-category-modal.open{display:flex;animation:fadeIn .22s ease}
+.demo-category-modal-content{position:relative;width:min(100%,1050px);margin:auto;text-align:center}
+.demo-category-modal-content h2{margin:10px 0 7px;color:#f5e9e2;font:600 clamp(29px,4vw,43px)/1.1 Oswald,sans-serif}
+.demo-category-modal-content h2 i{font-family:'Playfair Display',serif;color:#d4ad91}
+.demo-category-subtitle{margin:0 0 24px;color:#bba9a2;font-size:13px}
+.demo-category-close,.video-modal-close{position:fixed;right:22px;top:18px;z-index:3;width:44px;height:44px;border:1px solid #8f6b59;border-radius:50%;background:#1a1016;color:#f7eae1;font-size:28px;cursor:pointer;transition:transform .25s,background .25s,border-color .25s}
+.demo-category-close:hover,.video-modal-close:hover{transform:rotate(90deg);border-color:#d2ad92;background:#33202a}
+.demo-video-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;text-align:left}
+.video-tile{position:relative;display:block;padding:0;overflow:hidden;aspect-ratio:16/10;border:1px solid #604638;border-radius:9px;background:#100a0e;cursor:pointer;box-shadow:0 8px 24px #0008;transition:transform .3s,border-color .3s,box-shadow .3s}
+.video-tile:hover{transform:translateY(-5px);border-color:#c4a087;box-shadow:0 14px 32px #0009,0 0 20px #b58b6a20}
+.video-thumb{display:block;width:100%;height:100%;object-fit:cover;opacity:.76;transition:transform .45s,opacity .35s;pointer-events:none}
+.video-tile:hover .video-thumb{transform:scale(1.045);opacity:1}
+.video-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:48px;height:48px;border:1px solid #e0c0a6;border-radius:50%;display:grid;place-items:center;padding-left:3px;background:#160f14d9;color:#fff;font-size:17px;box-shadow:0 0 22px #c49b782b}
+.video-tile-label{position:absolute;left:0;right:0;bottom:0;padding:12px 10px;text-align:left;color:#f6e9e0;font-size:9px;font-weight:800;letter-spacing:1.5px;background:linear-gradient(transparent,#080509f2)}
+.video-modal{position:fixed;inset:0;z-index:650;display:none;align-items:center;justify-content:center;padding:55px 22px 28px;background:#080509f4;backdrop-filter:blur(15px)}
+.video-modal.open{display:flex;animation:fadeIn .2s ease}
+.video-modal-inner{width:min(100%,1050px);text-align:center}
+.video-modal-inner video{display:block;width:100%;max-height:78vh;background:#000;border:1px solid #98745f;border-radius:10px;box-shadow:0 20px 60px #000b}
+.video-modal-inner p{margin:14px 0 0;color:#d6b59b;font-size:11px;letter-spacing:2px}
+/* Subtle, coordinated motion for benefits and primary actions */
+.membership-benefit{position:relative;overflow:hidden;transition:transform .35s,border-color .35s,box-shadow .35s,background .35s}
+.membership-benefit:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 20%,#fff000 42%,#fff000 58%,transparent 80%);transform:translateX(-120%);transition:transform .8s ease}
+.membership-benefit:hover{transform:translateY(-5px);border-color:#98735e;box-shadow:0 14px 30px #0007,0 0 18px #b48b6b18;background:linear-gradient(145deg,#25141d,#140b12)}
+.membership-benefit:hover:after{transform:translateX(120%)}
+.benefit-icon{color:#d7b49b;border-color:#87644f;transition:transform .35s,background .35s}
+.membership-benefit:hover .benefit-icon{transform:translateY(-2px) rotate(8deg);background:#b58b6a18}
+.primary-link,.membership-join-button,.how-join-link{transition:transform .25s,box-shadow .25s,border-color .25s,filter .25s}
+.primary-link:hover,.membership-join-button:hover,.how-join-link:hover{transform:translateY(-3px);filter:brightness(1.06);box-shadow:0 12px 28px #0007,0 0 22px #b58b6a22}
+.primary-link:focus-visible,.membership-join-button:focus-visible,.how-join-link:focus-visible,.demo-membership-note a:focus-visible{outline:2px solid #e4c6ac;outline-offset:4px}
+@media(max-width:900px){.demo-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.demo-category-grid{grid-template-columns:1fr;gap:11px}.demo-category-button{min-height:140px;padding:20px}.demo-membership-note{align-items:flex-start;flex-direction:column}.demo-membership-note a{width:100%;justify-content:center;box-sizing:border-box}.demo-video-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.demo-category-modal{padding:65px 12px 20px}.video-modal{padding:60px 12px 20px}.video-modal-inner video{max-height:72vh}}
+@media(prefers-reduced-motion:reduce){.demo-category-button,.demo-category-button:before,.membership-benefit,.membership-benefit:after,.primary-link,.membership-join-button,.how-join-link,.video-tile,.video-thumb{transition:none!important;animation:none!important}}
+/* Override legacy demo-gallery rules from the original collection site */
+.demo-category-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important;margin-top:28px!important}
+.demo-category-button{min-height:178px!important;padding:25px 24px!important;border:1px solid #573044!important;border-radius:13px!important;background:linear-gradient(145deg,#21111b 0%,#140b12 58%,#10080e 100%)!important;color:#f5e9e2!important;box-shadow:0 12px 30px #0005!important;justify-content:flex-end!important}
+.demo-category-button:hover,.demo-category-button:focus-visible{border-color:#b88b72!important;box-shadow:0 18px 42px #0008,0 0 24px #a77a6020!important}
+.demo-category-number{color:#c5a18a!important;font:600 52px/1 Oswald,sans-serif!important;opacity:.16!important}
+.demo-category-name{font:600 clamp(18px,1.7vw,23px)/1.2 Oswald,sans-serif!important;letter-spacing:.5px!important;color:#f5e9e2!important}
+.demo-category-action{color:#d7b49b!important}
+@media(max-width:900px){.demo-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:650px){.demo-category-grid{grid-template-columns:1fr!important;gap:11px!important}.demo-category-button{min-height:140px!important;padding:20px!important}.demo-category-name{font-size:22px!important}}
