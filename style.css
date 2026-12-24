@@ -586,3 +586,13 @@ input,textarea,select,[contenteditable="true"],.video-modal video,.lightbox vide
   border-bottom:1px solid #ff315f99;
   padding-bottom:2px;
 }
+
+
+/* High-contrast accent for DIRECT GOOGLE DRIVE LINKS in the 90+ GB panel. */
+.mega-collection-cta .mega-collection-copy .mega-collection-description strong.mega-drive-highlight{
+  color:#ff315f!important;
+  -webkit-text-fill-color:#ff315f!important;
+  font-weight:900!important;
+  text-shadow:0 0 14px #ff174866,0 0 26px #ff174433!important;
+  border-bottom:1px solid #ff315f!important;
+}
