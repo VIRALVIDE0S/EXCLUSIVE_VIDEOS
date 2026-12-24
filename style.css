@@ -531,3 +531,11 @@ input,textarea,select,[contenteditable="true"],.video-modal video,.lightbox vide
 @keyframes megaSilkSweep{0%,15%{background-position:120% 0}65%,100%{background-position:-120% 0}}
 @media(max-width:760px){.mega-collection-cta{grid-template-columns:1fr;gap:22px;margin-top:20px;padding:24px 20px}.mega-collection-action{padding:20px}.mega-collection-mark span{font-size:50px}.mega-collection-button{min-height:52px}}
 @media(prefers-reduced-motion:reduce){.js-ready .scroll-reveal,.mega-collection-cta:before,.mega-collection-button,.mega-collection-button b{transition:none!important;animation:none!important}.js-ready .scroll-reveal{opacity:1;transform:none}}
+
+
+/* Align the 90+ GB promo panel with the same content width as neighbouring sections. */
+.mega-collection-cta{box-sizing:border-box;width:auto;margin-left:7%;margin-right:7%}
+.mega-collection-drive{margin:12px 0 0;color:#f3dce5;font-size:13px;line-height:1.7;letter-spacing:.15px}
+.mega-collection-drive strong{color:#ff789b;font-weight:900;letter-spacing:.65px}
+@media(min-width:1200px){.mega-collection-cta{margin-left:10%;margin-right:10%}}
+@media(max-width:850px){.mega-collection-cta{margin-left:5%;margin-right:5%}}
