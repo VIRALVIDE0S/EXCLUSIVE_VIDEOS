@@ -667,3 +667,45 @@ input,textarea,select,[contenteditable="true"],.video-modal video,.lightbox vide
   text-shadow:0 0 14px #ff174866,0 0 26px #ff174433!important;
   border-bottom-color:#ff1748!important;
 }
+
+
+/* RESTORE ORIGINAL MEMBERSHIP SECTION PALETTE ONLY.
+   Keep the newer crimson theme everywhere else on the website. */
+.membership-feature .membership-kicker,
+.membership-feature .membership-validity{
+  color:#ff9caf!important;
+  -webkit-text-fill-color:#ff9caf!important;
+}
+.membership-feature .membership-feature-copy h2 i{
+  color:#ff5b8a!important;
+  -webkit-text-fill-color:#ff5b8a!important;
+}
+.membership-feature .membership-price-large strong{
+  color:#ff5b8a!important;
+  -webkit-text-fill-color:#ff5b8a!important;
+  text-shadow:0 0 24px #ff1b5c55!important;
+}
+.membership-feature .membership-price-large span,
+.membership-feature .membership-price-large small{
+  color:#d69aae!important;
+  -webkit-text-fill-color:#d69aae!important;
+}
+.membership-feature .membership-action-panel{
+  border-color:#573044!important;
+  background:linear-gradient(145deg,#1d0d16,#10090e)!important;
+  box-shadow:inset 0 1px #ffffff08!important;
+}
+.membership-feature .membership-checks li:before{
+  color:#ff6a98!important;
+  -webkit-text-fill-color:#ff6a98!important;
+}
+.membership-feature .membership-join-button{
+  border-color:#ff7890!important;
+  background:linear-gradient(105deg,#ff1748,#a90034)!important;
+  color:#f2ecee!important;
+  box-shadow:0 10px 28px #0006,inset 0 1px #ffffff18!important;
+}
+.membership-feature .membership-join-button:hover{
+  border-color:#ff9caf!important;
+  box-shadow:0 14px 34px #0008,0 0 22px #ff174455!important;
+}
