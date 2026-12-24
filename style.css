@@ -539,3 +539,38 @@ input,textarea,select,[contenteditable="true"],.video-modal video,.lightbox vide
 .mega-collection-drive strong{color:#ff789b;font-weight:900;letter-spacing:.65px}
 @media(min-width:1200px){.mega-collection-cta{margin-left:10%;margin-right:10%}}
 @media(max-width:850px){.mega-collection-cta{margin-left:5%;margin-right:5%}}
+
+
+/* Demo gallery: replace the pale candy-pink accents with deeper ruby and cool pearl. */
+.demo-category-number{color:#87304b!important;text-shadow:0 0 18px #9d29451c}
+.demo-category-action{color:#c13a60!important}
+.demo-category-button:hover{border-color:#b43a5c!important;box-shadow:0 0 24px #8e15352e!important}
+.demo-category-button .demo-category-icon,
+.demo-category-button .category-icon{color:#d4c6cd!important;border-color:#744052!important}
+.demo-category-modal-content h2 i{color:#c13a60!important}
+.demo-category-close{border-color:#96324f!important}
+.demo-category-button:focus-visible,.demo-category-close:focus-visible{outline:2px solid #c13a60;outline-offset:3px}
+
+/* FAQ accordion: smooth open/close motion on touch and desktop, without hover dependency. */
+.faq-list details{overflow:hidden;transition:border-color .28s ease,background .28s ease,box-shadow .28s ease}
+.faq-list details[open]{border-color:#8e3150;background:linear-gradient(120deg,#1c0a14,#130810);box-shadow:0 8px 24px #0005,inset 3px 0 #a52d50}
+.faq-list summary{transition:color .25s ease}
+.faq-list details[open] summary{color:#fff}
+.faq-list summary:after{color:#b83b5c!important;transition:transform .3s cubic-bezier(.2,.8,.2,1),color .25s ease}
+.faq-list details[open] summary:after{transform:rotate(180deg);color:#e1cbd4!important}
+.faq-answer{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .38s cubic-bezier(.2,.75,.25,1),opacity .28s ease}
+.faq-list details[open] .faq-answer{grid-template-rows:1fr;opacity:1}
+.faq-answer>p,.faq-answer>.faq-admin-button{min-height:0;overflow:hidden}
+.faq-answer>p{margin:0;padding:0;color:#c8b8c0;font-size:13px;line-height:1.75;transition:padding .3s ease}
+.faq-list details[open] .faq-answer>p{padding:0 0 16px}
+.faq-admin-button{display:inline-flex;align-items:center;gap:9px;max-width:100%;margin:0 0 17px;padding:13px 16px;border:1px solid #a73555;border-radius:7px;background:linear-gradient(110deg,#64152f,#310d20);color:#f7eaf0;font-size:10px;font-weight:900;letter-spacing:.8px;box-shadow:0 5px 18px #8e15351c;transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease,background .24s ease}
+.faq-admin-button strong{color:#fff}
+.faq-admin-button span{margin-left:6px;color:#d8c5ce;font-size:16px}
+.faq-admin-button:hover,.faq-admin-button:focus-visible{transform:translateY(-2px);border-color:#d14b6d;background:linear-gradient(110deg,#791b3b,#3b1024);box-shadow:0 9px 24px #8e15353d}
+@media(prefers-reduced-motion:reduce){.faq-list details,.faq-list summary:after,.faq-answer,.faq-answer>p,.faq-admin-button{transition:none!important}}
+@media(max-width:520px){.faq-admin-button{font-size:9px;letter-spacing:.35px;padding:12px 11px;gap:6px}}
+
+.demo-category-icon{border-color:#744052!important;color:#d4c6cd!important}
+.demo-category-name i,.demo-category-modal-content h2 i{color:#b9365b!important}
+.demo-category-meta b,.demo-category-action{color:#b9365b!important}
+.demo-category-number{color:#87304b!important}
