@@ -596,3 +596,74 @@ input,textarea,select,[contenteditable="true"],.video-modal video,.lightbox vide
   text-shadow:0 0 14px #ff174866,0 0 26px #ff174433!important;
   border-bottom:1px solid #ff315f!important;
 }
+
+
+/* SITE-WIDE ACCENT CLEANUP: replace pale pink accents with bold crimson/ruby. */
+:root{
+  --accent-crimson:#ff1748;
+  --accent-ruby:#c9003d;
+  --accent-wine:#780021;
+  --accent-muted:#a52b4e;
+}
+
+/* Membership price, checks, icons, links and highlighted heading words. */
+.membership-price-large strong{
+  color:#ff1748!important;
+  -webkit-text-fill-color:#ff1748!important;
+  text-shadow:0 0 22px #ff174855!important;
+}
+.membership-price-large span,.membership-price-large small{color:#a52b4e!important}
+.membership-feature-copy h2 i,.membership-bottom-cta h2 i{color:#ff1748!important}
+.membership-checks li:before,.benefit-icon,.preview-membership-note>span,
+.preview-membership-note a,.how-join-link,.step-number,
+.faq-list summary:after{color:#ff315b!important}
+.benefit-icon{border-color:#8f173b!important}
+.how-join-link{border-color:#8f173b!important;background:linear-gradient(110deg,#65001f,#260713)!important}
+.membership-action-panel{border-color:#64102a!important}
+.membership-bottom-cta{border-color:#8f173b!important}
+.primary-link,.membership-join-button,.demo-membership-note a{
+  border-color:#ff315b!important;
+}
+
+/* Demo headings, category labels, icons and numbers: no pastel pink. */
+.section-heading h2 i,.demo-category-name i,.demo-category-modal-content h2 i{
+  color:#ff1748!important;
+  -webkit-text-fill-color:#ff1748!important;
+}
+.demo-category-number{color:#8f1235!important}
+.demo-category-icon,.demo-category-button .demo-category-icon,
+.demo-category-button .category-icon{
+  color:#ff315b!important;
+  border-color:#8f173b!important;
+}
+.demo-category-meta b,.demo-category-action{color:#ff315b!important}
+.demo-category-button:hover,.demo-category-button:focus-visible{
+  border-color:#c9003d!important;
+  box-shadow:0 0 24px #ff174433!important;
+}
+
+/* Shared accent elements across the rest of the page. */
+.eyebrow,.section-kicker,.hero-kicker,.membership-kicker,
+.delivery-note-kicker,.mega-collection-kicker{
+  color:#c9003d!important;
+}
+.hero h1 i,.hero-title i,.section-title i{color:#ff1748!important}
+.faq-list summary:after{color:#ff315b!important}
+.video-preview-badge{border-color:#ff315b!important;box-shadow:0 0 18px #ff174455!important}
+
+/* 90+ GB panel uses the same saturated crimson throughout. */
+.mega-collection-kicker,.mega-collection-copy h2 i,
+.mega-collection-mark small,.mega-collection-action-label{
+  color:#ff315b!important;
+  -webkit-text-fill-color:#ff315b!important;
+}
+.mega-collection-tags span{
+  border-color:#7d1738!important;
+  color:#e7d6dc!important;
+}
+.mega-collection-description .mega-drive-highlight{
+  color:#ff1748!important;
+  -webkit-text-fill-color:#ff1748!important;
+  text-shadow:0 0 14px #ff174866,0 0 26px #ff174433!important;
+  border-bottom-color:#ff1748!important;
+}
