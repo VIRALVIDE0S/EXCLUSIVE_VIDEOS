@@ -544,3 +544,21 @@ html{scroll-behavior:smooth}
   grid-template-rows:1fr;
   opacity:1;
 }
+
+
+/* v5: Remove blue tap highlight box on mobile buttons & links */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+button,
+a,
+summary {
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+  outline: 2px solid #ff5679;
+  outline-offset: 2px;
+}
