@@ -478,3 +478,69 @@ html{scroll-behavior:smooth}
     gap:22px !important;
   }
 }
+
+
+/* v4: Fix demo video thumbnails getting cut on phone & add smooth FAQ dropdown animation */
+.demo-category-modal{
+  padding:56px 16px 24px !important;
+  overflow-y:auto !important;
+  align-items:flex-start !important;
+}
+.demo-category-modal-content{
+  margin:auto !important;
+}
+.video-thumb{
+  object-fit:contain !important;
+  background:#090408 !important;
+}
+@media(max-width:680px){
+  .demo-category-modal{
+    padding:58px 12px 24px !important;
+  }
+  .demo-video-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:10px !important;
+  }
+  .video-tile{
+    aspect-ratio:16/10 !important;
+    min-height:0 !important;
+  }
+  .video-play{
+    width:38px !important;
+    height:38px !important;
+    font-size:13px !important;
+  }
+  .video-tile-label{
+    padding:7px 8px !important;
+    font-size:8.5px !important;
+    letter-spacing:.9px !important;
+  }
+}
+
+/* Smooth FAQ dropdown accordion animation (v4) */
+.faq-list details{
+  overflow:hidden;
+  transition:border-color .28s ease,box-shadow .28s ease !important;
+}
+.faq-list summary:after{
+  content:"+" !important;
+  transition:transform .3s cubic-bezier(.22,1,.36,1),color .25s ease !important;
+}
+.faq-list details[open] summary:after{
+  content:"+" !important;
+  transform:rotate(45deg) !important;
+  color:var(--crimson) !important;
+}
+.faq-answer{
+  display:grid;
+  grid-template-rows:0fr;
+  opacity:0;
+  transition:grid-template-rows .36s cubic-bezier(.22,1,.36,1),opacity .28s ease;
+}
+.faq-answer > *{
+  overflow:hidden;
+}
+.faq-list details.is-open .faq-answer{
+  grid-template-rows:1fr;
+  opacity:1;
+}

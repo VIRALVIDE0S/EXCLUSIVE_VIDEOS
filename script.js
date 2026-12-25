@@ -187,3 +187,34 @@ document.querySelectorAll('video').forEach(v => v.addEventListener('contextmenu'
   }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
   targets.forEach(el => io.observe(el));
 })();
+
+
+// Smooth FAQ accordion dropdown animation (v4)
+(() => {
+  const items = document.querySelectorAll('.faq-list details');
+  items.forEach(details => {
+    const summary = details.querySelector('summary');
+    const answer = details.querySelector('.faq-answer');
+    if (!summary || !answer) return;
+
+    if (details.open) details.classList.add('is-open');
+
+    summary.addEventListener('click', e => {
+      e.preventDefault();
+      if (details.open) {
+        details.classList.remove('is-open');
+        const onEnd = () => {
+          if (!details.classList.contains('is-open')) details.open = false;
+        };
+        setTimeout(onEnd, 360);
+      } else {
+        details.open = true;
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            details.classList.add('is-open');
+          });
+        });
+      }
+    });
+  });
+})();
