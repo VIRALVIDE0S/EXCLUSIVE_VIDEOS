@@ -83,7 +83,7 @@ document.querySelectorAll('video').forEach(v => v.addEventListener('contextmenu'
     activeCategoryIndex = (index + categories.length) % categories.length;
     const category = categories[activeCategoryIndex];
     if (!category) return;
-    categoryTitle.innerHTML = category.name.replace(' DEMO', ' <i>DEMO</i>');
+    categoryTitle.innerHTML = category.name.replace(' DEMO', ' <i>DEMO VIDEOS</i>');
     categoryGrid.innerHTML = '';
     for (let i = 0; i < 5; i++) {
       const number = category.start + i;
