@@ -342,3 +342,139 @@ html{scroll-behavior:smooth}
   .lightbox.open video,
   .age-gate-card{animation:none}
 }
+
+
+/* Fix .mega-collection-cta black space bug & add premium effects (modern-premium-3) */
+.mega-collection-cta{
+  position:relative !important;
+  overflow:hidden !important;
+  isolation:isolate !important;
+  grid-template-columns:minmax(0,1.35fr) minmax(270px,.65fr) !important;
+  gap:clamp(24px,4vw,52px) !important;
+  background:radial-gradient(ellipse at 12% 0%,#4f0a25 0%,#1c0813 48%,#0d060b 100%) !important;
+  box-shadow:0 22px 60px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,156,175,.18) !important;
+}
+.mega-collection-glow{
+  position:absolute !important;
+  z-index:-1 !important;
+  width:320px !important;
+  height:320px !important;
+  right:-60px !important;
+  top:-120px !important;
+  border-radius:50% !important;
+  background:radial-gradient(circle,rgba(255,23,72,.34) 0%,rgba(166,5,53,.12) 45%,transparent 72%) !important;
+  filter:blur(55px) !important;
+  pointer-events:none !important;
+}
+
+/* Soft ambient glow orbs behind the whole page */
+.ambient{
+  position:fixed;
+  z-index:-1;
+  width:42vw;
+  height:42vw;
+  border-radius:50%;
+  filter:blur(120px);
+  opacity:.12;
+  pointer-events:none;
+}
+.ambient-one{background:#ff1748;top:4%;left:-18%}
+.ambient-two{background:#a60535;right:-18%;top:48%}
+
+/* Crisp glossy shimmer sweep on primary CTA buttons */
+.primary-link,
+.membership-join-button,
+.how-join-link,
+.mega-collection-button{
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+}
+.primary-link:after,
+.membership-join-button:after,
+.how-join-link:after,
+.mega-collection-button:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:1;
+  background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.22) 48%,transparent 75%);
+  transform:translateX(-120%);
+  transition:transform .65s cubic-bezier(.22,1,.36,1);
+  pointer-events:none;
+}
+.primary-link:hover:after,
+.membership-join-button:hover:after,
+.how-join-link:hover:after,
+.mega-collection-button:hover:after{
+  transform:translateX(120%);
+}
+
+/* Premium subtle border glow & depth on cards */
+.membership-main-card{
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 85% 15%,rgba(255,23,72,.18),transparent 42%),
+    linear-gradient(135deg,#220a16 0%,#120810 62%,#0c060b 100%) !important;
+  box-shadow:0 20px 55px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,156,175,.16) !important;
+}
+.membership-price-large strong{
+  text-shadow:0 0 28px rgba(255,23,72,.42);
+}
+
+/* Interactive category cards with top light edge & spotlight hover */
+.demo-category-button{
+  overflow:hidden;
+  box-shadow:0 12px 30px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.06);
+}
+.demo-category-button:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle at 85% 15%,rgba(255,23,72,.18),transparent 52%);
+  opacity:0;
+  transition:opacity .3s ease;
+  pointer-events:none;
+}
+.demo-category-button:hover:before{
+  opacity:1;
+}
+.demo-category-button:hover{
+  transform:translateY(-5px) !important;
+  box-shadow:0 18px 40px rgba(0,0,0,.55),0 0 26px rgba(255,23,72,.22) !important;
+}
+.demo-category-button:hover .demo-category-icon{
+  background:rgba(255,23,72,.18);
+  border-color:var(--rose);
+  transform:scale(1.08);
+}
+
+/* Smooth benefit & step cards */
+.membership-benefit,
+.how-steps article{
+  box-shadow:0 10px 26px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.05);
+}
+.membership-benefit:hover,
+.how-steps article:hover{
+  transform:translateY(-5px) !important;
+  border-color:var(--crimson) !important;
+  box-shadow:0 16px 36px rgba(0,0,0,.5),0 0 24px rgba(255,23,72,.18) !important;
+}
+
+/* Hero artwork soft breathing glow (lightweight, GPU-only) */
+.hero-photo>img{
+  box-shadow:0 24px 60px rgba(0,0,0,.65),0 0 40px rgba(255,23,72,.16);
+}
+
+/* Smooth FAQ open/close border accent */
+.faq-list details[open]{
+  box-shadow:0 10px 28px rgba(0,0,0,.4),inset 3px 0 0 var(--crimson);
+}
+
+@media(max-width:960px){
+  .mega-collection-cta{
+    grid-template-columns:1fr !important;
+    gap:22px !important;
+  }
+}
