@@ -138,3 +138,52 @@ document.querySelectorAll('video').forEach(v => v.addEventListener('contextmenu'
 })();
 
 
+
+
+// Smooth scroll-reveal & active nav tracking (modern-smooth-2)
+(() => {
+  const navLinks = [...document.querySelectorAll('.header nav a[href^="#"]')];
+  const sections = navLinks
+    .map(a => document.querySelector(a.getAttribute('href')))
+    .filter(Boolean);
+
+  if (sections.length) {
+    const updateActiveNav = () => {
+      const y = window.scrollY + 130;
+      let currentId = sections[0].id;
+      for (const sec of sections) {
+        if (sec.offsetTop <= y) currentId = sec.id;
+      }
+      navLinks.forEach(a => {
+        const match = a.getAttribute('href') === '#' + currentId;
+        a.classList.toggle('active-link', match);
+        a.classList.toggle('current', match);
+      });
+    };
+    window.addEventListener('scroll', updateActiveNav, { passive: true });
+    updateActiveNav();
+  }
+
+  const targets = document.querySelectorAll(
+    '.membership-main-card, .membership-benefit, .demo-category-button, .demo-membership-note, .mega-collection-cta, .how-steps article, .sales-grid a, .faq-list details, .membership-bottom-cta'
+  );
+  if (!targets.length) return;
+  targets.forEach((el, i) => {
+    el.classList.add('reveal-item');
+    el.style.transitionDelay = `${(i % 4) * 55}ms`;
+  });
+  document.body.classList.add('js-ready');
+
+  if (!('IntersectionObserver' in window)) {
+    targets.forEach(el => el.classList.add('is-shown'));
+    return;
+  }
+  const io = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-shown');
+      obs.unobserve(entry.target);
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+  targets.forEach(el => io.observe(el));
+})();

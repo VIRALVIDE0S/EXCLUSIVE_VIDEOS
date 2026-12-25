@@ -217,3 +217,128 @@ body.age-locked{overflow:hidden}
   .membership-bottom-cta{margin:24px 5% 44px}
   footer{flex-wrap:wrap;padding:20px 5%}
 }
+
+
+/* Smooth, premium interactive polish (modern-smooth-2) */
+html{scroll-behavior:smooth}
+
+.header nav a,
+.primary-link,
+.membership-join-button,
+.how-join-link,
+.mega-collection-button,
+.modal-primary,
+.demo-category-button,
+.demo-category-meta b,
+.membership-benefit,
+.how-steps article,
+.sales-grid a,
+.sales-grid img,
+.sales-grid .gallery-video-thumb,
+.video-tile,
+.video-thumb,
+.video-play,
+.faq-list details,
+.faq-list summary:after,
+.faq-admin-button,
+.demo-membership-note a,
+.demo-category-close,
+.video-modal-close,
+.lightbox-close,
+.lightbox-arrow{
+  transition:
+    transform .28s cubic-bezier(.22,1,.36,1),
+    border-color .25s ease,
+    background .25s ease,
+    color .22s ease,
+    box-shadow .28s ease,
+    opacity .25s ease !important;
+}
+
+.primary-link:hover,
+.membership-join-button:hover,
+.how-join-link:hover,
+.mega-collection-button:hover,
+.modal-primary:hover,
+.demo-membership-note a:hover,
+.faq-admin-button:hover{
+  transform:translateY(-2px) !important;
+  box-shadow:0 10px 26px rgba(255,23,72,.28) !important;
+}
+
+.primary-link:active,
+.membership-join-button:active,
+.how-join-link:active,
+.mega-collection-button:active,
+.modal-primary:active,
+.demo-category-button:active,
+.video-tile:active,
+.faq-admin-button:active{
+  transform:scale(.975) !important;
+}
+
+.membership-benefit:hover,
+.how-steps article:hover{
+  transform:translateY(-4px) !important;
+  border-color:var(--border-strong) !important;
+  box-shadow:0 12px 28px rgba(0,0,0,.45) !important;
+}
+
+.demo-category-button:hover .demo-category-meta b{
+  transform:translate(3px,-3px) !important;
+}
+
+.sales-grid a:hover{
+  transform:translateY(-3px) !important;
+  box-shadow:0 10px 24px rgba(255,23,72,.18) !important;
+}
+.sales-grid a:hover img,
+.sales-grid a:hover .gallery-video-thumb,
+.video-tile:hover .video-thumb{
+  transform:scale(1.04) !important;
+}
+.video-tile:hover .video-play{
+  transform:translate(-50%,-50%) scale(1.08) !important;
+  background:rgba(255,23,72,.92) !important;
+  border-color:#fff !important;
+}
+
+/* Smooth modal & lightbox entrance */
+@keyframes softModalIn{
+  from{opacity:0;transform:translateY(10px) scale(.985)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+.demo-category-modal.open .demo-category-modal-content,
+.video-modal.open .video-modal-inner,
+.lightbox.open img,
+.lightbox.open video,
+.age-gate-card{
+  animation:softModalIn .28s cubic-bezier(.22,1,.36,1) both;
+}
+
+/* Smooth scroll-reveal (GPU-friendly) */
+.js-ready .reveal-item{
+  opacity:0;
+  transform:translateY(16px);
+  transition:opacity .5s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1);
+}
+.js-ready .reveal-item.is-shown{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* Active nav highlight while scrolling */
+.header nav a.active-link{
+  color:var(--rose) !important;
+  border-bottom-color:var(--crimson) !important;
+}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js-ready .reveal-item{opacity:1;transform:none}
+  .demo-category-modal.open .demo-category-modal-content,
+  .video-modal.open .video-modal-inner,
+  .lightbox.open img,
+  .lightbox.open video,
+  .age-gate-card{animation:none}
+}
