@@ -3,20 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f8f6f7">
+<meta name="theme-color" content="#080509">
 <title>Demo Videos | Exclusive Collection</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@600;700&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=demo-light-1">
+<link rel="stylesheet" href="style.css?v=demo-dark-v2">
 </head>
 <body>
+<div class="ambient ambient-one"></div>
+<div class="ambient ambient-two"></div>
+
 <div class="age-gate" id="ageGate" role="dialog" aria-modal="true">
   <div class="age-card">
     <span class="eyebrow">18+ ONLY</span>
     <h1>Adults <i>only.</i></h1>
-    <p>Confirm that you are 18 or older to browse the demo video previews.</p>
+    <p>Confirm that you are 18 or older to explore the demo video previews.</p>
     <div class="age-actions">
-      <button type="button" class="btn-primary" id="confirmAdult" style="justify-content:center">ENTER DEMO GALLERY</button>
+      <button type="button" class="btn-primary btn-full" id="confirmAdult">ENTER DEMO GALLERY →</button>
       <button type="button" class="age-leave" id="leaveSite">Leave page</button>
     </div>
   </div>
@@ -27,24 +30,30 @@
   <nav>
     <a href="#demos">Demo Videos</a>
     <a href="https://t.me/lustylailabot?start=website" target="_blank" rel="noopener noreferrer">Telegram Bot</a>
-    <span class="age">18+</span>
+    <span class="age">18+ ONLY</span>
   </nav>
 </header>
 
 <main id="top">
   <section class="hero">
-    <div>
-      <span class="eyebrow">SNEAK PEEK · 130+ GB LIBRARY</span>
-      <h1>Watch <i>demo videos</i> before you join.</h1>
-      <p class="hero-sub">6 categories, 5 short previews each. Pick any category below to test quality before joining the ₹49 / 7-day membership.</p>
+    <div class="hero-copy">
+      <span class="eyebrow">✦ SNEAK PEEK · 130+ GB LIBRARY</span>
+      <h1>Watch <i>demo videos</i><br>before you join.</h1>
+      <p class="hero-sub">6 categories, 5 short previews each. Explore quality directly on this page before joining the ₹49 / 7-day exclusive membership.</p>
       <div class="hero-actions">
-        <a class="btn-primary" href="#demos">BROWSE DEMO VIDEOS →</a>
-        <a class="btn-secondary" href="https://t.me/lustylailabot?start=website" target="_blank" rel="noopener noreferrer">JOIN ₹49 MEMBERSHIP</a>
+        <a class="btn-primary" href="#demos">BROWSE DEMO VIDEOS <b>↓</b></a>
+        <a class="btn-secondary" href="https://t.me/lustylailabot?start=website" target="_blank" rel="noopener noreferrer">JOIN ₹49 MEMBERSHIP <b>↗</b></a>
       </div>
     </div>
     <div class="hero-card">
-      <img src="hero.png" alt="Demo collection preview">
-      <div class="hero-meta"><span><b>30</b> Demo Clips</span><span><b>₹49</b> / 7 Days</span></div>
+      <div class="hero-img-wrap">
+        <img src="hero.png" alt="Demo collection preview">
+      </div>
+      <div class="hero-meta">
+        <span><b>30</b> Demo Clips</span>
+        <span><b>6</b> Categories</span>
+        <span><b>₹49</b> / 7 Days</span>
+      </div>
     </div>
   </section>
 
@@ -63,23 +72,26 @@
     <div class="join-strip">
       <div>
         <strong>Liked the demos?</strong>
-        <span>Full 130+ GB access &amp; daily updates via our Telegram bot.</span>
+        <span>Full 130+ GB collection &amp; daily updates via our official Telegram bot.</span>
       </div>
-      <a class="btn-primary" href="https://t.me/lustylailabot?start=website" target="_blank" rel="noopener noreferrer">OPEN @LUSTYLAILABOT →</a>
+      <a class="btn-primary" href="https://t.me/lustylailabot?start=website" target="_blank" rel="noopener noreferrer">OPEN @LUSTYLAILABOT <b>↗</b></a>
     </div>
   </section>
 </main>
 
 <footer>
   <span>© DEMO HUB · 18+ ONLY</span>
-  <span><a href="https://t.me/lustylailabot?start=website" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:700">Telegram Support</a></span>
+  <span><a href="https://t.me/lustylailabot?start=website" target="_blank" rel="noopener noreferrer" class="foot-link">Telegram Support ↗</a></span>
 </footer>
 
 <!-- Category Videos Modal -->
 <div class="modal-backdrop" id="categoryModal" aria-hidden="true">
   <div class="modal-box">
     <div class="modal-head">
-      <h3 id="categoryTitle">Demo Previews</h3>
+      <div>
+        <span class="eyebrow">5 PREVIEWS</span>
+        <h3 id="categoryTitle">Demo Previews</h3>
+      </div>
       <button type="button" class="close-btn" id="closeCategory" aria-label="Close">×</button>
     </div>
     <div class="video-grid" id="videoGrid"></div>
@@ -87,17 +99,17 @@
 </div>
 
 <!-- Video Player Modal -->
-<div class="modal-backdrop" id="playerModal" aria-hidden="true">
+<div class="modal-backdrop player-backdrop" id="playerModal" aria-hidden="true">
   <div class="player-box">
-    <button type="button" class="close-btn" id="closePlayer" aria-label="Close video" style="position:absolute;top:14px;right:14px">×</button>
+    <button type="button" class="close-btn player-close" id="closePlayer" aria-label="Close video">×</button>
     <video id="videoPlayer" controls playsinline preload="metadata"></video>
     <div class="player-foot">
       <span id="playerCaption">Preview</span>
-      <a class="btn-primary" href="https://t.me/lustylailabot?start=website" target="_blank" rel="noopener noreferrer" style="padding:9px 16px">UNLOCK FULL ACCESS →</a>
+      <a class="btn-primary btn-sm" href="https://t.me/lustylailabot?start=website" target="_blank" rel="noopener noreferrer">UNLOCK FULL ACCESS <b>↗</b></a>
     </div>
   </div>
 </div>
 
-<script src="script.js?v=demo-light-1"></script>
+<script src="script.js?v=demo-dark-v2"></script>
 </body>
 </html>

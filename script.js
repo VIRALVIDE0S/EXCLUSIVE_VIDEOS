@@ -11,26 +11,28 @@
   });
 
   const categories = [
-    { name: 'Exclusive Desi Leaks', note: '5 short clips', start: 1 },
-    { name: 'M0M_S0N', note: '5 short clips', start: 6 },
-    { name: 'BR0_SIS', note: '5 short clips', start: 11 },
-    { name: 'Sleeping Spy', note: '5 short clips', start: 16 },
-    { name: 'Cuckk-Fantasy', note: '5 short clips', start: 21 },
-    { name: 'Special', note: '5 short clips', start: 26 }
+    { name: 'Exclusive Desi Leaks', icon: '✦', note: '5 preview clips', start: 1 },
+    { name: 'M0M_S0N', icon: '⌁', note: '5 preview clips', start: 6 },
+    { name: 'BR0_SIS', icon: '◈', note: '5 preview clips', start: 11 },
+    { name: 'Sleeping Spy', icon: '◎', note: '5 preview clips', start: 16 },
+    { name: 'Cuckk-Fantasy', icon: '◇', note: '5 preview clips', start: 21 },
+    { name: 'Special', icon: '✧', note: '5 preview clips', start: 26 }
   ];
 
   const demoGrid = document.getElementById('demoGrid');
   categories.forEach((cat, idx) => {
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'demo-card';
+    btn.className = 'demo-card reveal';
+    btn.style.transitionDelay = `${(idx % 3) * 60}ms`;
     btn.innerHTML = `
+      <span class="demo-num">0${idx + 1}</span>
       <div>
-        <div class="demo-num">0${idx + 1}</div>
+        <div class="demo-icon">${cat.icon}</div>
         <div class="demo-title">${cat.name}</div>
         <div class="demo-sub">${cat.note}</div>
       </div>
-      <div class="demo-foot"><span>Watch demos</span><span>▶</span></div>
+      <div class="demo-foot"><span>Watch demos</span><span>↗</span></div>
     `;
     btn.addEventListener('click', () => openCategory(idx));
     demoGrid.appendChild(btn);
@@ -46,20 +48,26 @@
   function openCategory(idx) {
     const cat = categories[idx];
     if (!cat) return;
-    catTitle.textContent = cat.name + ' · 5 Demos';
+    catTitle.textContent = cat.name;
     videoGrid.innerHTML = '';
     for (let i = 0; i < 5; i++) {
       const num = cat.start + i;
       const item = document.createElement('button');
       item.type = 'button';
       item.className = 'video-item';
-      item.innerHTML = `<video src="video${num}.mp4" muted playsinline preload="metadata"></video><span>Clip ${i + 1}</span>`;
+      item.innerHTML = `
+        <div class="video-thumb-wrap">
+          <video src="video${num}.mp4" muted playsinline preload="metadata"></video>
+          <span class="play-badge">▶</span>
+        </div>
+        <span class="clip-label">Clip 0${i + 1}</span>
+      `;
       const v = item.querySelector('video');
       v.addEventListener('loadedmetadata', () => {
         try { v.currentTime = Math.min(0.3, v.duration / 4); } catch (_) {}
       }, { once: true });
       v.addEventListener('seeked', () => v.pause(), { once: true });
-      item.addEventListener('click', () => openPlayer(num, `${cat.name} · Clip ${i + 1}`));
+      item.addEventListener('click', () => openPlayer(num, `${cat.name} · Clip 0${i + 1}`));
       videoGrid.appendChild(item);
     }
     catModal.classList.add('open');
@@ -98,4 +106,21 @@
     if (playerModal.classList.contains('open')) closePlayer();
     else if (catModal.classList.contains('open')) closeCategory();
   });
+
+  // Smooth scroll reveals
+  const revealEls = document.querySelectorAll('.reveal, .join-strip');
+  revealEls.forEach(el => el.classList.add('reveal'));
+  document.body.classList.add('js-ready');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('in-view');
+        obs.unobserve(entry.target);
+      });
+    }, { threshold: 0.08 });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('in-view'));
+  }
 })();
