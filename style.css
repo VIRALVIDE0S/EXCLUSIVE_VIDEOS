@@ -961,3 +961,21 @@ input,textarea,select,[contenteditable="true"],.video-modal video,.lightbox vide
   .demo-modal-actions{flex-direction:column;align-items:stretch;}
   .demo-next-btn,.demo-unlock-btn{width:100%;}
 }
+
+
+/* v4: Highlight EXCLUSIVE MEMBERSHIP in top nav */
+.header nav a.nav-exclusive-membership{
+  padding:8px 13px;
+  border-radius:7px;
+  border:1px solid #ff7890;
+  background:linear-gradient(105deg,#ff1748,#a90034);
+  color:#fff !important;
+  font-weight:900;
+  letter-spacing:.6px;
+  box-shadow:0 0 16px rgba(255,23,72,.35);
+}
+.header nav a.nav-exclusive-membership:after{display:none !important;}
+.header nav a.nav-exclusive-membership:hover{
+  transform:translateY(-1px);
+  box-shadow:0 0 22px rgba(255,23,72,.58);
+}
