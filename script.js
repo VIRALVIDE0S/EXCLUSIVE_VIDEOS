@@ -1,90 +1,117 @@
+// Age confirmation
+const ageGate = document.getElementById('ageGate');
+const confirmed = sessionStorage.getItem('exclusiveMembershipAdultConfirmed') === 'yes';
+if (confirmed) { ageGate.hidden = true; document.body.classList.remove('age-locked'); }
+else { ageGate.hidden = false; document.body.classList.add('age-locked'); }
+document.getElementById('confirmAdult').addEventListener('click', () => {
+  sessionStorage.setItem('exclusiveMembershipAdultConfirmed', 'yes');
+  ageGate.hidden = true; document.body.classList.remove('age-locked');
+});
+document.getElementById('leaveSite').addEventListener('click', () => {
+  ageGate.innerHTML = '<div class="age-gate-card"><div class="age-gate-mark">18<span>+</span></div><h1>Access <i>restricted.</i></h1><p>This website is strictly for adults aged 18 and above. You cannot continue.</p></div>';
+  document.body.classList.add('age-locked');
+});
+
+// In-page image/video viewer
+const gallerySets = {
+  sales: [
+    ...['sale.png', 'sale2.png', 'sale3.png', 'sale4.png'].map((src, i) => ({ src, label: `MEMBER / ${String(i + 1).padStart(2, '0')}`, type: 'image' })),
+    { src: 'sale.mp4', label: 'MEMBERSHIP VIDEO', type: 'video' }
+  ]
+};
+let activeGallery = 'sales', activeIndex = 0, touchStartX = 0;
+const lightbox = document.getElementById('lightbox');
+const image = document.getElementById('lightboxImage');
+const video = document.getElementById('lightboxVideo');
+function showItem() {
+  const item = gallerySets[activeGallery][activeIndex];
+  video.pause(); video.removeAttribute('src'); video.load();
+  if (item.type === 'video') {
+    image.hidden = true; video.hidden = false; video.src = item.src; video.load();
+    const attempt = video.play(); if (attempt && attempt.catch) attempt.catch(() => {});
+  } else { video.hidden = true; image.hidden = false; image.src = item.src; image.alt = item.label; }
+  document.getElementById('lightboxCaption').textContent = `${item.label} · ${activeIndex + 1} / ${gallerySets[activeGallery].length}`;
+}
+function openGallery(name, index) {
+  activeGallery = name; activeIndex = index; showItem();
+  lightbox.classList.add('open'); lightbox.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden';
+}
+function closeGallery() {
+  video.pause(); video.removeAttribute('src'); video.load(); lightbox.classList.remove('open'); lightbox.setAttribute('aria-hidden', 'true'); document.body.style.overflow = '';
+}
+function moveGallery(step) { const count = gallerySets[activeGallery].length; activeIndex = (activeIndex + step + count) % count; showItem(); }
+document.querySelectorAll('.gallery-open').forEach(el => el.addEventListener('click', e => { e.preventDefault(); openGallery(el.dataset.gallery, Number(el.dataset.index)); }));
+document.getElementById('lightboxClose').addEventListener('click', closeGallery);
+document.getElementById('lightboxPrev').addEventListener('click', () => moveGallery(-1));
+document.getElementById('lightboxNext').addEventListener('click', () => moveGallery(1));
+lightbox.addEventListener('click', e => { if (e.target === lightbox) closeGallery(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && lightbox.classList.contains('open')) closeGallery();
+  if (!lightbox.classList.contains('open')) return;
+  if (e.key === 'ArrowLeft') moveGallery(-1); if (e.key === 'ArrowRight') moveGallery(1);
+});
+lightbox.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+lightbox.addEventListener('touchend', e => { const dx = e.changedTouches[0].screenX - touchStartX; if (Math.abs(dx) > 45) moveGallery(dx < 0 ? 1 : -1); }, { passive: true });
+document.querySelectorAll('video').forEach(v => v.addEventListener('contextmenu', e => e.preventDefault()));
+
+
+// Six premium demo categories, five videos per category (video1.mp4 to video30.mp4).
 (() => {
-  const gate = document.getElementById('ageGate');
-  const unlock = () => {
-    try { sessionStorage.setItem('demoHubAgeOk', '1'); } catch (_) {}
-    if (gate) gate.hidden = true;
-  };
-  try { if (sessionStorage.getItem('demoHubAgeOk') === '1' && gate) gate.hidden = true; } catch (_) {}
-  document.getElementById('confirmAdult')?.addEventListener('click', unlock);
-  document.getElementById('leaveSite')?.addEventListener('click', () => {
-    if (gate) gate.innerHTML = '<div class="age-card"><h1>Restricted</h1><p>This page is only for visitors aged 18+.</p></div>';
-  });
+  const categoryModal = document.getElementById('demoCategoryModal');
+  const categoryTitle = document.getElementById('demoCategoryTitle');
+  const categoryGrid = document.getElementById('demoVideoGrid');
+  const categoryClose = document.getElementById('demoCategoryClose');
+  const videoModal = document.getElementById('videoModal');
+  const player = document.getElementById('previewVideo');
+  const videoClose = document.getElementById('videoModalClose');
+  const caption = document.getElementById('videoModalCaption');
+  if (!categoryModal || !categoryGrid || !videoModal || !player || !categoryClose || !videoClose) return;
 
   const categories = [
-    { name: 'Exclusive Desi Leaks', icon: '✦', note: '5 preview clips', start: 1 },
-    { name: 'M0M_S0N', icon: '⌁', note: '5 preview clips', start: 6 },
-    { name: 'BR0_SIS', icon: '◈', note: '5 preview clips', start: 11 },
-    { name: 'Sleeping Spy', icon: '◎', note: '5 preview clips', start: 16 },
-    { name: 'Cuckk-Fantasy', icon: '◇', note: '5 preview clips', start: 21 },
-    { name: 'Special', icon: '✧', note: '5 preview clips', start: 26 }
+    { name: 'EXCLUSIVE DESI LEAKS DEMO', start: 1 },
+    { name: 'M0M_S0N DEMO', start: 6 },
+    { name: 'BR0_SIS DEMO', start: 11 },
+    { name: 'SLEEPING SPY DEMO', start: 16 },
+    { name: 'CUCKK-FANTASY DEMO', start: 21 },
+    { name: 'SPECIAL DEMO', start: 26 }
   ];
 
-  const demoGrid = document.getElementById('demoGrid');
-  categories.forEach((cat, idx) => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'demo-card reveal';
-    btn.style.transitionDelay = `${(idx % 3) * 60}ms`;
-    btn.innerHTML = `
-      <span class="demo-num">0${idx + 1}</span>
-      <div>
-        <div class="demo-icon">${cat.icon}</div>
-        <div class="demo-title">${cat.name}</div>
-        <div class="demo-sub">${cat.note}</div>
-      </div>
-      <div class="demo-foot"><span>Watch demos</span><span>↗</span></div>
-    `;
-    btn.addEventListener('click', () => openCategory(idx));
-    demoGrid.appendChild(btn);
-  });
-
-  const catModal = document.getElementById('categoryModal');
-  const catTitle = document.getElementById('categoryTitle');
-  const videoGrid = document.getElementById('videoGrid');
-  const playerModal = document.getElementById('playerModal');
-  const player = document.getElementById('videoPlayer');
-  const caption = document.getElementById('playerCaption');
-
-  function openCategory(idx) {
-    const cat = categories[idx];
-    if (!cat) return;
-    catTitle.textContent = cat.name;
-    videoGrid.innerHTML = '';
+  function openCategory(index) {
+    const category = categories[index];
+    if (!category) return;
+    categoryTitle.innerHTML = category.name.replace(' DEMO', ' <i>DEMO</i>');
+    categoryGrid.innerHTML = '';
     for (let i = 0; i < 5; i++) {
-      const num = cat.start + i;
-      const item = document.createElement('button');
-      item.type = 'button';
-      item.className = 'video-item';
-      item.innerHTML = `
-        <div class="video-thumb-wrap">
-          <video src="video${num}.mp4" muted playsinline preload="metadata"></video>
-          <span class="play-badge">▶</span>
-        </div>
-        <span class="clip-label">Clip 0${i + 1}</span>
-      `;
-      const v = item.querySelector('video');
-      v.addEventListener('loadedmetadata', () => {
-        try { v.currentTime = Math.min(0.3, v.duration / 4); } catch (_) {}
-      }, { once: true });
-      v.addEventListener('seeked', () => v.pause(), { once: true });
-      item.addEventListener('click', () => openPlayer(num, `${cat.name} · Clip 0${i + 1}`));
-      videoGrid.appendChild(item);
+      const number = category.start + i;
+      const tile = document.createElement('button');
+      tile.type = 'button';
+      tile.className = 'video-tile';
+      tile.setAttribute('aria-label', `Play demo video ${number}`);
+      tile.innerHTML = `<video class="video-thumb" src="video${number}.mp4" muted playsinline preload="metadata"></video><span class="video-play">▶</span><span class="video-tile-label">VIDEO PREVIEW ${String(i + 1).padStart(2, '0')}</span>`;
+      const thumb = tile.querySelector('video');
+      thumb.addEventListener('loadedmetadata', () => { try { thumb.currentTime = Math.min(0.2, thumb.duration / 3); } catch (_) {} }, { once: true });
+      thumb.addEventListener('seeked', () => thumb.pause(), { once: true });
+      tile.addEventListener('click', () => openPlayer(number, category.name));
+      categoryGrid.appendChild(tile);
     }
-    catModal.classList.add('open');
+    categoryModal.classList.add('open');
+    categoryModal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
   }
 
   function closeCategory() {
-    catModal.classList.remove('open');
-    if (!playerModal.classList.contains('open')) document.body.style.overflow = '';
+    categoryModal.classList.remove('open');
+    categoryModal.setAttribute('aria-hidden', 'true');
+    if (!videoModal.classList.contains('open')) document.body.style.overflow = '';
   }
 
-  async function openPlayer(num, label) {
+  async function openPlayer(number, category) {
     player.pause();
-    player.src = `video${num}.mp4`;
+    player.src = `video${number}.mp4`;
     player.load();
-    caption.textContent = label;
-    playerModal.classList.add('open');
+    caption.textContent = `${category} · VIDEO ${String(number).padStart(2, '0')}`;
+    videoModal.classList.add('open');
+    videoModal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
     try { await player.play(); } catch (_) {}
   }
@@ -93,34 +120,48 @@
     player.pause();
     player.removeAttribute('src');
     player.load();
-    playerModal.classList.remove('open');
-    document.body.style.overflow = catModal.classList.contains('open') ? 'hidden' : '';
+    videoModal.classList.remove('open');
+    videoModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = categoryModal.classList.contains('open') ? 'hidden' : '';
   }
 
-  document.getElementById('closeCategory')?.addEventListener('click', closeCategory);
-  document.getElementById('closePlayer')?.addEventListener('click', closePlayer);
-  catModal?.addEventListener('click', e => { if (e.target === catModal) closeCategory(); });
-  playerModal?.addEventListener('click', e => { if (e.target === playerModal) closePlayer(); });
-  document.addEventListener('keydown', e => {
-    if (e.key !== 'Escape') return;
-    if (playerModal.classList.contains('open')) closePlayer();
-    else if (catModal.classList.contains('open')) closeCategory();
+  document.querySelectorAll('[data-demo-category]').forEach(button => button.addEventListener('click', () => openCategory(Number(button.dataset.demoCategory))));
+  categoryClose.addEventListener('click', closeCategory);
+  categoryModal.addEventListener('click', event => { if (event.target === categoryModal) closeCategory(); });
+  videoClose.addEventListener('click', closePlayer);
+  videoModal.addEventListener('click', event => { if (event.target === videoModal) closePlayer(); });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    if (videoModal.classList.contains('open')) closePlayer();
+    else if (categoryModal.classList.contains('open')) closeCategory();
   });
+})();
 
-  // Smooth scroll reveals
-  const revealEls = document.querySelectorAll('.reveal, .join-strip');
-  revealEls.forEach(el => el.classList.add('reveal'));
+
+// Scroll-triggered reveals work with touch scrolling on phones and normal scrolling on desktop.
+(() => {
+  const revealTargets = document.querySelectorAll(
+    '.membership-main-card,.membership-benefit,.demo-category-button,.demo-membership-note,' +
+    '.mega-collection-cta,.how-steps article,.sales-grid > *,.faq-list details,.membership-bottom-cta'
+  );
+  if (!revealTargets.length) return;
+  revealTargets.forEach((el, index) => {
+    el.classList.add('scroll-reveal');
+    if (el.matches('.membership-benefit,.demo-category-button,.how-steps article')) {
+      el.dataset.revealDelay = String(index % 4);
+    }
+  });
   document.body.classList.add('js-ready');
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries, obs) => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('in-view');
-        obs.unobserve(entry.target);
-      });
-    }, { threshold: 0.08 });
-    revealEls.forEach(el => io.observe(el));
-  } else {
-    revealEls.forEach(el => el.classList.add('in-view'));
+  if (!('IntersectionObserver' in window)) {
+    revealTargets.forEach(el => el.classList.add('is-visible'));
+    return;
   }
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
+  revealTargets.forEach(el => revealObserver.observe(el));
 })();
