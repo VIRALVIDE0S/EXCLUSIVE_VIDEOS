@@ -562,3 +562,20 @@ summary:focus-visible {
   outline: 2px solid #ff5679;
   outline-offset: 2px;
 }
+
+
+/* v6: Ultra-smooth, lag-free FAQ accordion animation */
+.faq-list details .faq-answer{
+  display:block !important;
+  overflow:hidden !important;
+  max-height:0;
+  opacity:0;
+  transition:max-height .26s cubic-bezier(.22,1,.36,1),opacity .2s ease !important;
+  will-change:max-height,opacity;
+}
+.faq-list details.is-open .faq-answer{
+  opacity:1 !important;
+}
+.faq-list details summary:after{
+  transition:transform .24s cubic-bezier(.22,1,.36,1),color .2s ease !important;
+}

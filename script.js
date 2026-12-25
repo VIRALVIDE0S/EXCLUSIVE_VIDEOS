@@ -189,7 +189,7 @@ document.querySelectorAll('video').forEach(v => v.addEventListener('contextmenu'
 })();
 
 
-// Smooth FAQ accordion dropdown animation (v4)
+// Ultra-smooth FAQ accordion animation (v6 - zero lag)
 (() => {
   const items = document.querySelectorAll('.faq-list details');
   items.forEach(details => {
@@ -197,24 +197,38 @@ document.querySelectorAll('video').forEach(v => v.addEventListener('contextmenu'
     const answer = details.querySelector('.faq-answer');
     if (!summary || !answer) return;
 
-    if (details.open) details.classList.add('is-open');
+    // Wrap initial state cleanly
+    if (details.open) {
+      answer.style.maxHeight = answer.scrollHeight + 'px';
+      answer.style.opacity = '1';
+    } else {
+      answer.style.maxHeight = '0px';
+      answer.style.opacity = '0';
+    }
 
     summary.addEventListener('click', e => {
       e.preventDefault();
       if (details.open) {
+        // Closing
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+        answer.offsetHeight; // force single reflow once
+        answer.style.maxHeight = '0px';
+        answer.style.opacity = '0';
         details.classList.remove('is-open');
-        const onEnd = () => {
+        setTimeout(() => {
           if (!details.classList.contains('is-open')) details.open = false;
-        };
-        setTimeout(onEnd, 360);
+        }, 260);
       } else {
+        // Opening
         details.open = true;
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            details.classList.add('is-open');
-          });
-        });
+        details.classList.add('is-open');
+        answer.style.maxHeight = '0px';
+        answer.style.opacity = '0';
+        answer.offsetHeight; // force single reflow once
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+        answer.style.opacity = '1';
       }
     });
   });
 })();
+
