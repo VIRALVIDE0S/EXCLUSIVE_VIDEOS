@@ -76,8 +76,12 @@ document.querySelectorAll('video').forEach(v => v.addEventListener('contextmenu'
     { name: 'SPECIAL DEMO', start: 26 }
   ];
 
+  let activeCategoryIndex = 0;
+  const nextCategoryBtn = document.getElementById('demoNextCategory');
+
   function openCategory(index) {
-    const category = categories[index];
+    activeCategoryIndex = (index + categories.length) % categories.length;
+    const category = categories[activeCategoryIndex];
     if (!category) return;
     categoryTitle.innerHTML = category.name.replace(' DEMO', ' <i>DEMO</i>');
     categoryGrid.innerHTML = '';
@@ -87,16 +91,30 @@ document.querySelectorAll('video').forEach(v => v.addEventListener('contextmenu'
       tile.type = 'button';
       tile.className = 'video-tile';
       tile.setAttribute('aria-label', `Play demo video ${number}`);
-      tile.innerHTML = `<video class="video-thumb" src="video${number}.mp4" muted playsinline preload="metadata"></video><span class="video-play">▶</span><span class="video-tile-label">VIDEO PREVIEW ${String(i + 1).padStart(2, '0')}</span>`;
+      tile.innerHTML = `<video class="video-thumb" src="video${number}.mp4" muted playsinline preload="metadata"></video><span class="video-play">▶</span><span class="video-tile-label">CLIP ${String(i + 1).padStart(2, '0')} · SHORT PREVIEW</span>`;
       const thumb = tile.querySelector('video');
-      thumb.addEventListener('loadedmetadata', () => { try { thumb.currentTime = Math.min(0.2, thumb.duration / 3); } catch (_) {} }, { once: true });
+      thumb.addEventListener('loadedmetadata', () => {
+        try { thumb.currentTime = Math.min(0.2, thumb.duration / 3); } catch (_) {}
+      }, { once: true });
       thumb.addEventListener('seeked', () => thumb.pause(), { once: true });
-      tile.addEventListener('click', () => openPlayer(number, category.name));
+      thumb.addEventListener('error', () => {
+        tile.disabled = true;
+        tile.innerHTML = `<div class="video-fallback"><b>CLIP ${String(i + 1).padStart(2, '0')}</b><span>Preview updating soon</span></div>`;
+      }, { once: true });
+      tile.addEventListener('click', () => {
+        if (!tile.disabled) openPlayer(number, category.name);
+      });
       categoryGrid.appendChild(tile);
     }
     categoryModal.classList.add('open');
     categoryModal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
+  }
+
+  if (nextCategoryBtn) {
+    nextCategoryBtn.addEventListener('click', () => {
+      openCategory(activeCategoryIndex + 1);
+    });
   }
 
   function closeCategory() {
